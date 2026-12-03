@@ -29,7 +29,7 @@ theorem learning_term_le_of_threshold {w c a p γ L δ N e : ℝ} (hw : 0 < w) (
     unfold sampleThreshold
     exact Real.rpow_pos_of_pos hB _
   have hNpos : 0 < N := lt_of_lt_of_le hT hN
-  /-- Raise the threshold bound to the positive power `p * γ`. -/
+  /-- Raise the threshold bound to the positive power $p\gamma$. -/
   have hTpow :
       (sampleThreshold w c a p γ L δ) ^ (p * γ) = w * c * a ^ p * L / δ := by
     unfold sampleThreshold

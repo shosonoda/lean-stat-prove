@@ -144,7 +144,7 @@ theorem card_searchPaths_le [DecidableEq A] (S : VerifierSystem X A) (K : X → 
     /-- Depth `t + 1`: branch on the first action. -/
     choose P hP using ih
     refine ⟨(K x).biUnion fun a => (P (S.step x a)).image (a :: ·), ?_, ?_⟩
-    · /-- The number of nodes is at most `∑_{a ∈ K x} k ^ t ≤ k * k ^ t`. -/
+    · /-- The number of nodes is at most $\sum_{a \in K(x)} k^t \le k \cdot k^t$. -/
       calc ((K x).biUnion fun a => (P (S.step x a)).image (a :: ·)).card
           ≤ ∑ a ∈ K x, ((P (S.step x a)).image (a :: ·)).card := Finset.card_biUnion_le
         _ ≤ ∑ a ∈ K x, k ^ t := by
@@ -155,7 +155,7 @@ theorem card_searchPaths_le [DecidableEq A] (S : VerifierSystem X A) (K : X → 
               rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
         _ ≤ k * k ^ t := Nat.mul_le_mul_right _ (hk x)
         _ = k ^ (t + 1) := by rw [pow_succ, Nat.mul_comm]
-    · /-- Every valid sequence of length `t + 1` is `a :: as'` with `a ∈ K x` and `as'`
+    · /-- Every valid sequence of length `t + 1` is `a :: as'` with $a \in K(x)$ and `as'`
         valid from `S.step x a`. -/
       intro as hlen hvalid
       cases as with

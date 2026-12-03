@@ -431,3 +431,23 @@
   別途ビルドした comparator と lean4export は要らない．試しに 74 定理を検査したところ，Lean の通常カーネル，nanoda，
   lean4lean，con-leche，con-ron は受理した．`leanchecker-paranoid` は RIKYU の計算ノード（aarch64，ページサイズ 64K）では
   `--help` でも異常終了するので，そこでは使えない（証明の拒否ではない）．計算ノードに `bwrap` は無い．
+
+## 2026-12-04: blueprint の PDF ビルドの修正と GitHub Pages への公開
+
+### やったこと
+
+- `thm:search-cost` の証明ステップの docstring にあった `` `∑_{a ∈ K x} k ^ t ≤ k * k ^ t` `` が PDF 版の
+  ビルドを止めていた（コードスパン内の裸の `_` と `^`）．インライン数式 `$\sum_{a \in K(x)} k^t \le k \cdot k^t$` に
+  書き換えた．あわせてグリフが欠けていた 2 か所（`p * γ`，`a ∈ K x`）も数式にした（`ba1a8af`）．
+  `./script/generate.sh` は PDF・checkdecls まで通り，Missing character の警告は 0 件．
+- `./script/publish-page.sh` で `gh-pages` を初めて push し，https://shosonoda.github.io/lean-stat-prove/ に公開した
+  （トップ・`blueprint/`・`blueprint.pdf`・`comparator.html` はすべて 200）．
+
+### 見つかった問題・メモ
+
+- 初回の push で起動した Deploy pages は，`deploy-pages` が `github-pages` アーティファクトを見つけられずに失敗した
+  （登録待ちの競合と思われる）．失敗したジョブだけを再実行すると，同じ run にアーティファクトが 2 つできて再び失敗する．
+  `gh workflow run pages.yml -R shosonoda/lean-stat-prove --ref gh-pages` で新しい run を起動すれば成功する．
+- PDF 版には，blueprint に載っていない補題（`lem:pinsker-fin`，`lem:hoeffding-average` など）を指す未解決の参照が
+  17 件残っている（警告のみで，PDF には表示されない）．
+- 公開コードリポジトリ（`publish-code.sh`）には今回の docstring 修正をまだ反映していない．

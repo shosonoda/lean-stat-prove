@@ -17,6 +17,11 @@ shows what depends on what, and a [PDF version](https://shosonoda.github.io/lean
 is available. The [Comparator certificate](https://shosonoda.github.io/lean-stat-prove/comparator.html)
 records the latest machine check that the paper's theorems are proved from the standard axioms only.
 
+**Paper (Lean extended version).** [`paper/why-agentic-theorem-prover-works-lean-extended.pdf`](paper/why-agentic-theorem-prover-works-lean-extended.pdf)
+is the ICML 2026 camera-ready paper ([PMLR 306:115304-115321](https://proceedings.mlr.press/v306/sonoda26a.html))
+revised with the corrections and extensions found during this formalization; the changes are highlighted
+in color, and its appendix maps each result to its Lean declaration.
+
 ## What is formalized
 
 Every statement of the paper listed below is proved in Lean. The library contains **no `sorry`**,
