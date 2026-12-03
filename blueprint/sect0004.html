@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Additional Technical Details</title>
+<link rel="next" href="sect0005.html" title="Variable Number of Goals and Truncation" />
+<link rel="prev" href="sect0003.html" title="Offline Action-Value Learning" />
+<link rel="up" href="index.html" title="Statistical Provability" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Statistical Provability</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Proof Search as a Reachability MDP</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000012"><span class="toc_ref">2.1</span> <span class="toc_entry">Verifier systems and statistical provability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.2</span> <span class="toc_entry">Bellman structure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.3</span> <span class="toc_entry">Verifier interfaces induce deterministic MDPs</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.4</span> <span class="toc_entry">Faithful abstraction preserves provability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.5</span> <span class="toc_entry">Measurability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.6</span> <span class="toc_entry">Average proof length and shortest proofs</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Offline Action-Value Learning</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000018"><span class="toc_ref">3.1</span> <span class="toc_entry">The learning model</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000019"><span class="toc_ref">3.2</span> <span class="toc_entry">Main theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Additional Technical Details</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0004.html#a0000000020"><span class="toc_ref">4.1</span> <span class="toc_entry">Well-posedness of Bellman and greedy maximizers</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000021"><span class="toc_ref">4.2</span> <span class="toc_entry">One-step greedy regret</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000022"><span class="toc_ref">4.3</span> <span class="toc_entry">Occupancy-sensitive regret</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000023"><span class="toc_ref">4.4</span> <span class="toc_entry">Fast rate under a margin condition</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000024"><span class="toc_ref">4.5</span> <span class="toc_entry">Sample coverage</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000025"><span class="toc_ref">4.6</span> <span class="toc_entry">Uniform regression error</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Variable Number of Goals and Truncation</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Beyond the paper</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000026"><span class="toc_ref">6.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000027"><span class="toc_ref">6.2</span> <span class="toc_entry">Regret analysis for a general reference value</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000028"><span class="toc_ref">6.3</span> <span class="toc_entry">The deterministic setting: exact optimality</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000029"><span class="toc_ref">6.4</span> <span class="toc_entry">Rollout labels and policy improvement</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Hierarchical Provers: Imitation Learning with Top-\(k\) Search</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000030"><span class="toc_ref">7.1</span> <span class="toc_entry">Decisions, top-\(k\) lists and imitation error</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000031"><span class="toc_ref">7.2</span> <span class="toc_entry">From imitation error to top-\(k\) omission</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000032"><span class="toc_ref">7.3</span> <span class="toc_entry">Success guarantees (Settings 1 and 2)</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">7.4</span> <span class="toc_entry">Success-conditioned teachers: the Doob transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">7.5</span> <span class="toc_entry">Sufficient trace counts (Setting 3)</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000035"><span class="toc_ref">7.6</span> <span class="toc_entry">Learning rates for finite classes</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000036"><span class="toc_ref">7.7</span> <span class="toc_entry">Learning rates from finite covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000037"><span class="toc_ref">7.8</span> <span class="toc_entry">Learning rates by chaining</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Hierarchical Provers: Proof Systems with Reuse</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000038"><span class="toc_ref">8.1</span> <span class="toc_entry">Goal systems, memoization and list search</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000039"><span class="toc_ref">8.2</span> <span class="toc_entry">Search completeness</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000040"><span class="toc_ref">8.3</span> <span class="toc_entry">Tree-like versus DAG-like proofs: a budget separation</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000041"><span class="toc_ref">8.4</span> <span class="toc_entry">High-level certificates and unfolding</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Hierarchical Provers: What Separates Flat from Hierarchical Learners</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html#a0000000042"><span class="toc_ref">9.1</span> <span class="toc_entry">Exact-match learners and the uniform model</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000043"><span class="toc_ref">9.2</span> <span class="toc_entry">The minimal model: certificates and their limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000044"><span class="toc_ref">9.3</span> <span class="toc_entry">Blocks recurring in different contexts: a sample-complexity separation</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000045"><span class="toc_ref">9.4</span> <span class="toc_entry">Equivariant flat learners</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000046"><span class="toc_ref">9.5</span> <span class="toc_entry">A hierarchy of representations: windows and sharing across positions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000047"><span class="toc_ref">9.6</span> <span class="toc_entry">The price of predicting the decomposition</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000048"><span class="toc_ref">9.7</span> <span class="toc_entry">General block distributions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000049"><span class="toc_ref">9.8</span> <span class="toc_entry">Lower-bound templates: independent gates, matching orders, simulation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0010.html#a0000000050"><span class="toc_ref">10.1</span> <span class="toc_entry">Separated sets and nets under a ball-mass lower bound</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000051"><span class="toc_ref">10.2</span> <span class="toc_entry">Covering by i.i.d. samples</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000052"><span class="toc_ref">10.3</span> <span class="toc_entry">Hoeffding’s inequality for averages</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000053"><span class="toc_ref">10.4</span> <span class="toc_entry">Pinsker’s inequality for finite distributions</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000005">4 Additional Technical Details</h1>
+<h1 id="a0000000020">4.1 Well-posedness of Bellman and greedy maximizers</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:reach-closed">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">105</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:reach-closed">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000129"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.isClosed_reach" class="lean_decl">LeanStatProve.VerifierSystem.isClosed_reach</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\mathcal A\) is compact, \(\mathsf G\) is closed and \(F\) is continuous, the set \(\{ x:\mathrm{Prov}_t(x)\} \) is closed for every horizon \(t\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000129">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Induct on the horizon, projecting the closed one-step predecessor set onto ‘X‘. </p>
+<p>At horizon zero, the reachable set is exactly the solved set. </p>
+<p>Continuity of the verifier update makes the one-step predecessor set closed. </p>
+<p>Projection onto ‘X‘ is a closed map because ‘A‘ is compact. </p>
+<p>The successor reachable set is the union of the solved set and this projection. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:app-wellposed">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">106</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:app-wellposed">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000130"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:Qstar">Definition 5</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#lem:vstar-of-reach">Theorem 28</a></li>
+          
+          <li><a href="sect0004.html#lem:reach-closed">Theorem 105</a></li>
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#lem:vstar-le-one">Theorem 34</a></li>
+          
+          <li><a href="sect0002.html#lem:vstar-of-not-reach">Theorem 29</a></li>
+          
+          <li><a href="sect0002.html#lem:bellman-maximizer">Theorem 63</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.wellposed" class="lean_decl">LeanStatProve.VerifierSystem.wellposed</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Sufficient conditions for maximizers.</em> Suppose \(\mathcal A\) is a nonempty compact space, \(\mathsf G\subseteq \mathcal X\) is closed and \(F:\mathcal X\times \mathcal A\to \mathcal X\) is continuous. Then for every finite horizon \(t\) the Bellman value \(V_t^*\) is upper semicontinuous and, for every state \(x\), the supremum \(\sup _{a\in \mathcal A}Q_t^*(x,a)\) is attained. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000130">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The value is the indicator of a closed set. At a provable state its value is ‘1‘, while at every other state it vanishes on the open complement of the reachable set. </p>
+<p>A Bellman maximizer exists because ‘Qstar‘ takes only the values ‘0‘ and ‘1‘ and the action space is nonempty. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:meas-reach-closed">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">107</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:meas-reach-closed">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000131"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:reach-closed">Theorem 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.measurableSet_reach_of_compact" class="lean_decl">LeanStatProve.VerifierSystem.measurableSet_reach_of_compact</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the assumptions of <span class="ttfamily">isClosed_reach</span>, the set of provable states is Borel measurable. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000131">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The reachability set is closed, and closed sets are Borel measurable. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:app-wellposed-greedy">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">108</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:app-wellposed-greedy">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000132"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0003.html#def:slice">Definition 79</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.exists_greedy" class="lean_decl">LeanStatProve.exists_greedy</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Existence of the greedy action.</em> If \(\mathcal C\subseteq \mathcal X\times \mathcal A\) is compact, the slice \(\mathcal A(x)=\{ a:(x,a)\in \mathcal C\} \) is nonempty and \(\widehat Q\) is continuous on \(\mathcal C\), then a greedy maximizer \(\hat\pi (x)\in \operatorname {argmax}_{a\in \mathcal A(x)}\widehat Q(x,a)\) exists. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000132">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Intersecting \(\mathcal C\) with the closed fibre \(\{ x\} \times \mathcal A\) gives a nonempty compact set. </p>
+<p>A continuous real-valued function on this compact set attains its maximum. </p>
+<p>The maximizer lies in the slice and dominates every other candidate action. </p>
+
+  </div>
+</div>
+<h1 id="a0000000021">4.2 One-step greedy regret</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:app-onestep">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">109</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:app-onestep">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000133"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0003.html#def:slice">Definition 79</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.IsGreedyAt.regret_le" class="lean_decl">LeanStatProve.IsGreedyAt.regret_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>One-step greedy regret.</em> Fix a state \(x\), a candidate set \(\mathcal C\), a target score \(Q\) and a learned score \(\widehat Q\). If \(\sup _{a:(x,a)\in \mathcal C}|\widehat Q(x,a)-Q(x,a)|\le \varepsilon \) and \(\hat a\) is greedy for \(\widehat Q\) at \(x\), then </p>
+<div class="displaymath" id="a0000000134">
+  \[  Q(x,a)-Q(x,\hat a)\le 2\varepsilon \qquad \text{for every } a \text{ with } (x,a)\in \mathcal C,  \]
+</div>
+<p> i.e. \(\sup _{a:(x,a)\in \mathcal C}Q(x,a)-Q(x,\hat a)\le 2\varepsilon \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000133">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>For a candidate action \(a\): \(Q(x,a)\le \widehat Q(x,a)+\varepsilon \le \widehat Q(x,\hat a)+\varepsilon \le Q(x,\hat a)+2\varepsilon \), by the error bound at \(a\), greediness, and the error bound at \(\hat a\). </p>
+<p>The slice is nonempty (it contains \(\hat a\)), so the bound passes to the supremum. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gap-onestep">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">110</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gap-onestep">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000135"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0003.html#def:slice">Definition 79</a></li>
+          
+          <li><a href="sect0003.html#def:gap">Definition 83</a></li>
+          
+          <li><a href="sect0004.html#lem:app-onestep">Theorem 109</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.IsGreedyAt.optimal_of_lt_gap" class="lean_decl">LeanStatProve.IsGreedyAt.optimal_of_lt_gap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>No regret above the gap.</em> In the situation of the one-step lemma, assume moreover that \(Q(x,\cdot )\) is bounded above on the slice. If the action gap of \(Q\) at \(x\) exceeds \(2\varepsilon \), the greedy action is optimal among the candidates: \(Q(x,a)\le Q(x,\hat a)\) for every \(a\) with \((x,a)\in \mathcal C\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000135">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(V:=\sup _{a:(x,a)\in \mathcal C}Q(x,a)\). By the one-step lemma, \(V-Q(x,\hat a)\le 2\varepsilon \). </p>
+<p>If \(Q(x,a){\gt}Q(x,\hat a)\) for some candidate \(a\), then \(Q(x,\hat a){\lt}V\), i.e. \(\hat a\) is a strictly suboptimal candidate, and the gap is at most \(V-Q(x,\hat a)\le 2\varepsilon \): a contradiction. </p>
+
+  </div>
+</div>
+<h1 id="a0000000022">4.3 Occupancy-sensitive regret</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:regret-telescope">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">111</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:regret-telescope">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000136"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:Qstar">Definition 5</a></li>
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:hit">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-rec">Theorem 58</a></li>
+          
+          <li><a href="sect0002.html#prop:app-bellman">Theorem 44</a></li>
+          
+          <li><a href="sect0002.html#lem:vstar-le-one">Theorem 34</a></li>
+          
+          <li><a href="sect0002.html#lem:le-hit">Theorem 45</a></li>
+          
+          <li><a href="sect0002.html#lem:qstar-nonneg">Theorem 37</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.regret_telescope" class="lean_decl">LeanStatProve.VerifierSystem.regret_telescope</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Telescoping with general one-step bounds.</em> Fix an initial state \(x_0\) and numbers \(r_1,\dots ,r_B\). Suppose that at every state \(X_{s-1}\) visited before solution (\(T_{\mathsf G}\ge s\), \(1\le s\le B\)), with \(t=B-s+1\), the one-step regret of the policy is at most \(r_s\): \(Q_t^*(X_{s-1},a)-Q_t^*(X_{s-1},\pi _t(X_{s-1}))\le r_s\) for every action \(a\). Then </p>
+<div class="displaymath" id="a0000000137">
+  \[  V_B^*(x_0)-V_B^{\pi }(x_0)\le \sum _{s=1}^B\mathbf1[T_{\mathsf G}(x_0)\ge s]\, r_s .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000136">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We prove, by induction on the remaining horizon \(n=B-s\), that if \(T_{\mathsf G}(x_0)\ge s\) then \(V_n^*(X_s)-V_n^\pi (X_s)\le \sum _{k=s+1}^B\mathbf1[T_{\mathsf G}(x_0)\ge k]\, r_k\); the claim is the case \(s=0\). </p>
+<p>For \(n=0\) both values equal \(\mathbf1[X_B\in \mathsf G]\) and the sum is empty. </p>
+<p>If \(X_s\in \mathsf G\), then \(V_{n+1}^\pi (X_s)=1\ge V_{n+1}^*(X_s)\) and \(T_{\mathsf G}(x_0)\le s\), so that every indicator in the sum vanishes. </p>
+<p>If \(X_s\notin \mathsf G\), then \(T_{\mathsf G}(x_0)\ge s+1\). By the Bellman recursion and the one-step bound, \(V_{n+1}^*(X_s)=\sup _aQ_{n+1}^*(X_s,a)\le Q_{n+1}^*(X_s,\pi _{n+1}(X_s))+r_{s+1} =V_n^*(X_{s+1})+r_{s+1}\), while \(V_{n+1}^\pi (X_s)\ge V_n^\pi (X_{s+1})\) by policy evaluation; conclude by the induction hypothesis at \(s+1\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:integrable-vstar">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">112</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:integrable-vstar">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000138"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.integrable_vstar" class="lean_decl">LeanStatProve.VerifierSystem.integrable_vstar</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If the set \(\{ \mathrm{Prov}_B\} \) of provable states is measurable, \(V_B^*\) is integrable with respect to every finite measure. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000138">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:integrable-vpi">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">113</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:integrable-vpi">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000139"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:hit">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#lem:meas-hit">Theorem 71</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.integrable_vpi" class="lean_decl">LeanStatProve.VerifierSystem.integrable_vpi</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(F\), \(\mathsf G\) and the policy are measurable, \(V_B^\pi \) is integrable with respect to every finite measure. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000139">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:sp-ge-of-ae-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">114</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:sp-ge-of-ae-le">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000140"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:SPstar">Definition 10</a></li>
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:SP">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:integrable-vstar">Theorem 112</a></li>
+          
+          <li><a href="sect0004.html#lem:integrable-vpi">Theorem 113</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.sp_ge_of_ae_le" class="lean_decl">LeanStatProve.VerifierSystem.sp_ge_of_ae_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Integration of a pointwise regret bound.</em> Let \(M_1,\dots ,M_B\) be measurable sets and \(c_1,\dots ,c_B\) real numbers. If \(V_B^*(x_0)-V_B^\pi (x_0)\le \sum _{s=1}^B\mathbf1[x_0\in M_s]\, c_s\) for \(q_0\)-almost every \(x_0\), then \(\mathrm{SP}_B^\pi (q_0)\ge \mathrm{SP}_B^*(q_0)-\sum _{s=1}^Bq_0(M_s)\, c_s\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000140">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Both \(V_B^*\) and \(V_B^\pi \) are bounded and measurable, hence integrable, and \(\mathrm{SP}_B^*(q_0)-\mathrm{SP}_B^\pi (q_0)=\int (V_B^*-V_B^\pi )\, \mathrm dq_0\). </p>
+<p>The integral of the right-hand side is \(\sum _sq_0(M_s)c_s\). </p>
+<p>Conclude by monotonicity of the integral. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:onestep-qstar">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">115</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:onestep-qstar">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000141"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:Qstar">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0003.html#def:retains">Definition 81</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:app-onestep">Theorem 109</a></li>
+          
+          <li><a href="sect0003.html#def:slice">Definition 79</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.onestep_regret_le" class="lean_decl">LeanStatProve.VerifierSystem.onestep_regret_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>One-step regret under candidate retention.</em> If \(\hat a\) is greedy for \(\widehat Q\) at \(x\) over \(\mathcal C\), \(|\widehat Q-Q_t^*|\le \varepsilon \) on the slice of \(\mathcal C\) at \(x\) and candidate retention holds at \((x,t)\), then \(Q_t^*(x,a)-Q_t^*(x,\hat a)\le 2\varepsilon \) for <em>every</em> action \(a\in \mathcal A\) (not only the candidates). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000141">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(a^*\) be the retained Bellman-optimal candidate: \(Q_t^*(x,a)\le Q_t^*(x,a^*)\), and \(Q_t^*(x,a^*)-Q_t^*(x,\hat a)\le 2\varepsilon \) by the one-step lemma. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:regret-pointwise">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">116</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:regret-pointwise">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000142"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:Qstar">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0003.html#def:retains">Definition 81</a></li>
+          
+          <li><a href="sect0002.html#def:hit">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:regret-telescope">Theorem 111</a></li>
+          
+          <li><a href="sect0004.html#lem:onestep-qstar">Theorem 115</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.regret_pointwise" class="lean_decl">LeanStatProve.VerifierSystem.regret_pointwise</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Pointwise telescoping.</em> Fix an initial state \(x_0\) and suppose that at every state \(X_{s-1}\) visited before solution (\(T_{\mathsf G}\ge s\), \(1\le s\le B\)), with \(t=B-s+1\): the action \(\pi _t(X_{s-1})\) is greedy for \(\widehat Q_t\) over \(\mathcal C_t\), \(|\widehat Q_t-Q_t^*|\le \varepsilon _t\) on the slice of \(\mathcal C_t\), and candidate retention holds. Then </p>
+<div class="displaymath" id="a0000000143">
+  \[  V_B^*(x_0)-V_B^{\pi }(x_0)\le 2\sum _{s=1}^B\mathbf1[T_{\mathsf G}(x_0)\ge s]\, \varepsilon _{B-s+1}.  \]
+</div>
+<p> The sum stops at the hitting time because \(V_t^*-V_t^\pi \) vanishes on \(\mathsf G\); the solved set need not be absorbing. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000142">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: at every visited unsolved state \(X_{s-1}\) the one-step regret \(Q_t^*(X_{s-1},a)-Q_t^*(X_{s-1},\pi _t(X_{s-1}))\) is at most \(2\varepsilon _t\) for every action \(a\), by the one-step lemma and candidate retention. </p>
+<p>Step 2: telescope along the trajectory up to the hitting time: with \(D_t:=V_t^*-V_t^\pi \), at an unsolved state \(x\) one has \(D_t(x)\le [\sup _aQ_t^*(x,a)-Q_t^*(x,\pi _t(x))]+D_{t-1}(F(x,\pi _t(x)))\) by the Bellman recursion and policy evaluation, \(D_t\) vanishes on \(\mathsf G\) and \(D_0=0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:app-occupancy">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">117</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:app-occupancy">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000144"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:Qstar">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0003.html#eq:main-occ">Definition 86</a></li>
+          
+          <li><a href="sect0003.html#def:along">Definition 82</a></li>
+          
+          <li><a href="sect0003.html#def:retains">Definition 81</a></li>
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:SPstar">Definition 10</a></li>
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#lem:regret-pointwise">Theorem 116</a></li>
+          
+          <li><a href="sect0004.html#lem:sp-ge-of-ae-le">Theorem 114</a></li>
+          
+          <li><a href="sect0002.html#def:hit">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:SP">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:unsolved-mass">Definition 11</a></li>
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0002.html#lem:meas-hit">Theorem 71</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.occupancy_bound" class="lean_decl">LeanStatProve.VerifierSystem.occupancy_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Occupancy-sensitive provability bound.</em> Let \(\pi \) be a measurable deterministic policy. Assume that on the relevant states of \(\pi \) (the states \(X_{s-1}\) visited before solution, with \(t=B-s+1\)): \(\pi _t(x)\) is greedy for \(\widehat Q_t\) over \(\mathcal C_t\), </p>
+<div class="displaymath" id="a0000000145">
+  \[  \sup _{a:(x,a)\in \mathcal C_t}|\widehat Q_t(x,a)-Q_t^*(x,a)|\le \varepsilon _t ,  \]
+</div>
+<p> and the candidate-retention condition holds (an action \(a_t^*(x)\) with \((x,a_t^*(x))\in \mathcal C_t\) and \(Q_t^*(x,a_t^*(x))=\sup _{a\in \mathcal A}Q_t^*(x,a)\)). Then </p>
+<div class="displaymath" id="a0000000146">
+  \[  \mathrm{SP}_B^{\pi }(q_0)\  \ge \  \mathrm{SP}_B^*(q_0) -2\sum _{s=1}^B\mathbb P_{q_0}^{\pi }(T_{\mathsf G}\ge s)\, \varepsilon _{B-s+1}.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000144">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: by the pointwise telescoping lemma, for \(q_0\)-almost every \(x_0\), \(V_B^*(x_0)-V_B^\pi (x_0)\le \sum _{s=1}^B\mathbf1[T_{\mathsf G}(x_0)\ge s]\,  2\varepsilon _{B-s+1}\). </p>
+<p>Step 2: integrate with respect to \(q_0\); the events \(\{ T_{\mathsf G}\ge s\} \) are measurable and \(\int \mathbf1[T_{\mathsf G}\ge s]\, \mathrm dq_0 =\mathbb P_{q_0}^\pi (T_{\mathsf G}\ge s)\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:exact">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">118</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:exact">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000147"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:SPstar">Definition 10</a></li>
+          
+          <li><a href="sect0002.html#def:Qstar">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0003.html#def:along">Definition 82</a></li>
+          
+          <li><a href="sect0003.html#def:retains">Definition 81</a></li>
+          
+          <li><a href="sect0002.html#def:SP">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#def:unsolved-mass">Definition 11</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:regret-telescope">Theorem 111</a></li>
+          
+          <li><a href="sect0004.html#lem:onestep-qstar">Theorem 115</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-le-vstar">Theorem 60</a></li>
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#lem:qstar-range">Theorem 36</a></li>
+          
+          <li><a href="sect0004.html#lem:integrable-vstar">Theorem 112</a></li>
+          
+          <li><a href="sect0004.html#lem:sp-ge-of-ae-le">Theorem 114</a></li>
+          
+          <li><a href="sect0002.html#def:hit">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#lem:integrable-vpi">Theorem 113</a></li>
+          
+          <li><a href="sect0002.html#lem:meas-hit">Theorem 71</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.exact_recovery" class="lean_decl">LeanStatProve.VerifierSystem.exact_recovery</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Exact recovery below error \(1/2\)</em> (not in the paper). In the situation of the occupancy-sensitive bound, the steps with \(\varepsilon _t{\lt}1/2\) contribute nothing, because \(Q_t^*\) is \(\{ 0,1\} \)-valued: </p>
+<div class="displaymath" id="a0000000148">
+  \[  \mathrm{SP}_B^{\pi }(q_0)\  \ge \  \mathrm{SP}_B^*(q_0) -\sum _{s=1}^B\mathbb P_{q_0}^{\pi }(T_{\mathsf G}\ge s)\,  \mathbf1[\varepsilon _{B-s+1}\ge 1/2].  \]
+</div>
+<p> In particular, if \(\varepsilon _t{\lt}1/2\) for all \(t=1,\dots ,B\), then \(\mathrm{SP}_B^{\pi }(q_0)=\mathrm{SP}_B^*(q_0)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000147">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: at a visited unsolved state the one-step regret \(Q_t^*(x,a)-Q_t^*(x,\pi _t(x))\) is at most \(2\varepsilon _t\); it is a difference of two numbers in \(\{ 0,1\} \), hence it is \(\le 0\) when \(\varepsilon _t{\lt}1/2\), and \(\le 1\) in general. The telescoping lemma gives, for \(q_0\)-almost every \(x_0\), \(V_B^*(x_0)-V_B^\pi (x_0)\le \sum _{s=1}^B\mathbf1[T_{\mathsf G}(x_0)\ge s]\,  \mathbf1[\varepsilon _{B-s+1}\ge 1/2]\). </p>
+<p>Step 2: integrate with respect to \(q_0\). </p>
+<p>Step 3: \(\mathrm{SP}_B^\pi \le \mathrm{SP}_B^*\) always, since \(V_B^\pi \le V_B^*\). </p>
+<p>Step 4: if \(\varepsilon _t{\lt}1/2\) for all \(t=1,\dots ,B\), every term of the sum vanishes. </p>
+
+  </div>
+</div>
+<h1 id="a0000000023">4.4 Fast rate under a margin condition</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:app-margin">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">119</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:app-margin">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000149"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#eq:main-margin">Definition 87</a></li>
+          
+          <li><a href="sect0002.html#def:Qstar">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:greedy">Definition 80</a></li>
+          
+          <li><a href="sect0003.html#def:margin">Definition 85</a></li>
+          
+          <li><a href="sect0003.html#def:along">Definition 82</a></li>
+          
+          <li><a href="sect0003.html#def:retains">Definition 81</a></li>
+          
+          <li><a href="sect0002.html#def:prov">Definition 2</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:regret-telescope">Theorem 111</a></li>
+          
+          <li><a href="sect0004.html#lem:onestep-qstar">Theorem 115</a></li>
+          
+          <li><a href="sect0002.html#def:SP">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#def:slice">Definition 79</a></li>
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+          <li><a href="sect0002.html#def:Vstar">Definition 4</a></li>
+          
+          <li><a href="sect0003.html#def:occupancy">Definition 84</a></li>
+          
+          <li><a href="sect0002.html#lem:qstar-le-one">Theorem 38</a></li>
+          
+          <li><a href="sect0002.html#lem:meas-hit">Theorem 71</a></li>
+          
+          <li><a href="sect0002.html#def:SPstar">Definition 10</a></li>
+          
+          <li><a href="sect0004.html#lem:gap-onestep">Theorem 110</a></li>
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#lem:sp-ge-of-ae-le">Theorem 114</a></li>
+          
+          <li><a href="sect0002.html#def:hit">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#lem:meas-traj">Theorem 70</a></li>
+          
+          <li><a href="sect0002.html#def:unsolved-mass">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:gap">Definition 83</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.margin_bound" class="lean_decl">LeanStatProve.VerifierSystem.margin_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Fast rate under a margin condition.</em> In the situation of the occupancy-sensitive bound, let \(\Delta _t(x)\) be the gap between the best and second-best candidate action values of \(Q_t^*\) over \(\mathcal C_t\), let \(\varepsilon _t\ge 0\), and assume that the conditional occupancy distributions satisfy </p>
+<div class="displaymath" id="a0000000150">
+  \[  O_s^{\pi }(\Delta _t\le u)\le C_\Delta u^\beta ,\qquad t=B-s+1,  \]
+</div>
+<p> for every \(s=1,\dots ,B\) and \(u\ge 0\), with constants \(C_\Delta \ge 0\), \(\beta \ge 0\). Then </p>
+<div class="displaymath" id="a0000000151">
+  \[  \mathrm{SP}_B^{\pi }(q_0)\  \ge \  \mathrm{SP}_B^*(q_0) -C_\Delta \sum _{s=1}^B\mathbb P_{q_0}^{\pi }(T_{\mathsf G}\ge s)\,  (2\varepsilon _{B-s+1})^{\beta +1}.  \]
+</div>
+<p> (The paper states the bound with \(2C_\Delta \).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000149">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Notation: \(t=B-s+1\), \(H_s:=\{ T_{\mathsf G}\ge s\} \), \(D_s:=\{ x:\Delta _t(x)\le 2\varepsilon _t\} \) and \(E_s:=H_s\cap X_{s-1}^{-1}(D_s)\), the set of initial states whose trajectory is unsolved before step \(s\) and has a small gap at \(X_{s-1}\). The set \(E_s\) need not be measurable; let \(\widetilde E_s\supseteq E_s\) be a measurable set with \(q_0(\widetilde E_s)=q_0(E_s)\). </p>
+<p>Step 1: at a visited unsolved state \(X_{s-1}\) the one-step regret is at most \(2\varepsilon _t\), and it is \(\le 0\) when \(\Delta _t(X_{s-1}){\gt}2\varepsilon _t\) (no regret above the gap, applied to the retained optimal candidate). Hence it is at most \(2\varepsilon _t\mathbf1[x_0\in \widetilde E_s]\), and the telescoping lemma gives, for \(q_0\)-almost every \(x_0\), \(V_B^*(x_0)-V_B^\pi (x_0)\le \sum _{s=1}^B\mathbf1[x_0\in \widetilde E_s]\, 2\varepsilon _t\). </p>
+<p>Step 2: integrate with respect to \(q_0\): \(\mathrm{SP}_B^*(q_0)-\mathrm{SP}_B^\pi (q_0)\le \sum _{s=1}^Bq_0(E_s)\, 2\varepsilon _t\). </p>
+<p>Step 3: \(q_0(E_s)\le q_0(H_s)\, O_s^\pi (D_s) \le \mathbb P_{q_0}^\pi (T_{\mathsf G}\ge s)\, C_\Delta (2\varepsilon _t)^\beta \). Indeed, if \(q_0(H_s)=0\) then \(q_0(E_s)=0\); otherwise \(q_0(E_s)/q_0(H_s)=q_0(X_{s-1}^{-1}(D_s)\mid H_s)\le O_s^\pi (D_s)\) (outer measure of a preimage under the measurable map \(X_{s-1}\)), and the margin condition applies with \(u=2\varepsilon _t\ge 0\). </p>
+<p>Step 4: sum up, using \(2\varepsilon _t\cdot (2\varepsilon _t)^\beta =(2\varepsilon _t)^{\beta +1}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:app-margin-paper">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">120</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#cor:app-margin-paper">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000152"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#eq:main-margin">Definition 87</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:SPstar">Definition 10</a></li>
+          
+          <li><a href="sect0002.html#def:hit">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:SP">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:unsolved-mass">Definition 11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.MarginBound.two_mul" class="lean_decl">LeanStatProve.VerifierSystem.MarginBound.two_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The fast-rate bound with the constant \(2C_\Delta \) of the paper: \(\mathrm{SP}_B^{\pi }(q_0)\ge \mathrm{SP}_B^*(q_0) -2C_\Delta \sum _{s=1}^B\mathbb P_{q_0}^{\pi }(T_{\mathsf G}\ge s) (2\varepsilon _{B-s+1})^{\beta +1}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000152">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The sum \(\sum _s\mathbb P_{q_0}^\pi (T_{\mathsf G}\ge s)(2\varepsilon _{B-s+1})^{\beta +1}\) is nonnegative, so replacing \(C_\Delta \ge 0\) by \(2C_\Delta \) weakens the bound. </p>
+
+  </div>
+</div>
+<h1 id="a0000000024">4.5 Sample coverage</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pi-not-net-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">121</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:pi-not-net-le">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000153"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.pi_not_net_le" class="lean_decl">LeanStatProve.pi_not_net_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Coverage by i.i.d. samples, general form.</em> Let \(q\) be a probability measure on a pseudo-metric space, \(\mathcal C\) a set, \(\rho {\gt}0\), \(p_1{\gt}0\) and \(p_2\in \mathbb R\) such that \(q(B(z,\rho ))\ge p_1\) and \(q(B(z,2\rho ))\ge p_2\) for every \(z\in \mathcal C\). Then the probability that \(N\) i.i.d. samples from \(q\) do not form a \(4\rho \)-net of \(\mathcal C\) is at most \(e^{-Np_2}/p_1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000153">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: a maximal \(2\rho \)-separated subset \(T\) of \(\mathcal C\) is a finite \(2\rho \)-net of \(\mathcal C\), and \(|T|\le 1/p_1\) because the balls \(B(x,\rho )\), \(x\in T\), are disjoint. </p>
+<p>Step 2: if every ball \(B(x,2\rho )\), \(x\in T\), contains a sample point, then the sample is a \(4\rho \)-net of \(\mathcal C\) (triangle inequality). </p>
+<p>Step 3: the probability that some ball \(B(x,2\rho )\), \(x\in T\), is missed is at most \(|T|\, e^{-Np_2}\le e^{-Np_2}/p_1\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:cov-radius-pos">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">122</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:cov-radius-pos">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000154"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:cov-radius">Definition 93</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.covRadius_pos" class="lean_decl">LeanStatProve.covRadius_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(c{\gt}0\) and \(\log (4N/\delta )/N{\gt}0\) then the covering radius \(\eta =4c^{-1/d}(\log (4N/\delta )/N)^{1/d}\) is positive. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000154">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:cov-radius-div-four-rpow">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">123</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:cov-radius-div-four-rpow">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000155"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:cov-radius">Definition 93</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.covRadius_div_four_rpow" class="lean_decl">LeanStatProve.covRadius_div_four_rpow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(c,d{\gt}0\) and \(\log (4N/\delta )/N\ge 0\) then the covering radius \(\eta =4c^{-1/d}(\log (4N/\delta )/N)^{1/d}\) satisfies \((\eta /4)^{d}=c^{-1}\log (4N/\delta )/N\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000155">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:half-lt-log-div">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">124</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:half-lt-log-div">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000156"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.half_lt_log_div" class="lean_decl">LeanStatProve.half_lt_log_div</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  If \(N\ge 1\) and \(0{\lt}\delta {\lt}1\) then \(\log (4N/(2\delta ))=\log (2N/\delta ){\gt}\log 2{\gt}1/2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000156">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:app-coverage">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">125</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:app-coverage">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000157"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:local-mass">Definition 97</a></li>
+          
+          <li><a href="sect0003.html#def:cov-radius">Definition 93</a></li>
+          
+          <li><a href="sect0004.html#lem:half-lt-log-div">Theorem 124</a></li>
+          
+          <li><a href="sect0004.html#lem:cov-radius-pos">Theorem 122</a></li>
+          
+          <li><a href="sect0004.html#lem:pi-not-net-le">Theorem 121</a></li>
+          
+          <li><a href="sect0004.html#lem:cov-radius-div-four-rpow">Theorem 123</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.coverage" class="lean_decl">LeanStatProve.coverage</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Sample coverage from the exploration distribution.</em> Let \(q\) be a probability measure with \(q(B(z,r))\ge c\, r^{d}\) for all \(z\in \mathcal C\) and \(0{\lt}r\le r_0\), where \(c,d{\gt}0\). Let \(N\ge 1\), \(\delta \in (0,1)\) and </p>
+<div class="displaymath" id="a0000000158">
+  \[  \eta :=C_{\mathrm{cov}}\, c^{-1/d}\Bigl(\frac{\log (2N/\delta )}{N}\Bigr)^{1/d}, \qquad C_{\mathrm{cov}}=4,  \]
+</div>
+<p> and assume \(\eta \le 2r_0\). Then with probability at least \(1-\delta \), the \(N\) i.i.d. samples from \(q\) form an \(\eta \)-net of \(\mathcal C\). Compactness of \(\mathcal C\) is not needed. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000157">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (constants): put \(L:=\log (4N/(2\delta ))=\log (2N/\delta )\). Since \(N\ge 1\) and \(\delta {\lt}1\), \(L{\gt}\log 2{\gt}1/2\). Hence \(\eta {\gt}0\) and \((\eta /4)^d=c^{-1}L/N\), \((\eta /2)^d=2^d c^{-1}L/N\). </p>
+<p>Step 2 (mass bounds): the local mass bound applies at the radii \(\eta /4\) and \(\eta /2\le r_0\), so \(q(B(z,\eta /4))\ge p_1:=L/N\) and \(q(B(z,\eta /2))\ge p_2:=2^dL/N\) for every \(z\in \mathcal C\). </p>
+<p>Step 3 (general coverage bound): a maximal \(\eta /2\)-separated subset of \(\mathcal C\) has at most \(1/p_1=N/L\) points and is an \(\eta /2\)-net; by the union bound the sample fails to be an \(\eta \)-net with probability at most \(e^{-Np_2}/p_1\). </p>
+<p>Step 4 (numbers): \(Np_2=2^dL\ge L\), so \(e^{-Np_2}\le e^{-L}=\delta /(2N)\) and \(e^{-Np_2}/p_1\le \frac{\delta }{2N}\cdot \frac NL=\frac{\delta }{2L}\le \delta \) because \(L\ge 1/2\). </p>
+
+  </div>
+</div>
+<h1 id="a0000000025">4.6 Uniform regression error</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:compprod-fst-null">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">126</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:compprod-fst-null">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000159"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.compProd_fst_preimage_null" class="lean_decl">LeanStatProve.compProd_fst_preimage_null</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(q\) be an s-finite measure and \(K\) a Markov kernel. If \(q(T)=0\) (for a possibly non-measurable set \(T\)) then \((q\otimes K)(T\times \mathcal Y)=0\): the first marginal of \(q\otimes K\) is \(q\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000159">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Enlarge \(T\) to a measurable null set \(T'\); then \((q\otimes K)(T'\times \mathcal Y)=q(T')=0\) because the first marginal of \(q\otimes K\) is \(q\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pi-exists-mem-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">127</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:pi-exists-mem-le">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000160"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.pi_exists_mem_le" class="lean_decl">LeanStatProve.pi_exists_mem_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Union bound for i.i.d. samples.</em> Let \(\nu \) be a probability measure and \(S\) a (possibly non-measurable) set. Under the product measure \(\nu ^{\otimes n}\), </p>
+<div class="displaymath" id="a0000000161">
+  \[  \nu ^{\otimes n}\bigl(\exists i,\  \omega _i\in S\bigr)\le n\, \nu (S).  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000160">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The event is the union over \(i\) of the preimages of \(S\) under the coordinate projections, each of which has outer measure at most \(\nu (S)\) since the \(i\)-th marginal of the product is \(\nu \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:reg-det">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">128</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:reg-det">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000162"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:eps-app">Definition 92</a></li>
+          
+          <li><a href="sect0003.html#def:label-mean">Definition 89</a></li>
+          
+          <li><a href="sect0003.html#def:sample">Definition 88</a></li>
+          
+          <li><a href="sect0003.html#def:minimax">Definition 91</a></li>
+          
+          <li><a href="sect0003.html#def:max-dev">Definition 90</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.regression_deterministic" class="lean_decl">LeanStatProve.regression_deterministic</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Deterministic part of the regression analysis.</em> Suppose \(Q\) is \(L_Q\)-Lipschitz and every \(h\in \mathcal H\) is \(L_H\)-Lipschitz on \(\mathcal C\), all with values in \([0,1]\) on \(\mathcal C\). Let a sample satisfy: the query points lie in \(\mathcal C\) and form an \(\eta \)-net of \(\mathcal C\), and \(\max _i|\bar Y_i-Q(Z_i)|\le \alpha \). Then every \(\xi \)-approximate minimax estimator \(\hat h\) satisfies </p>
+<div class="displaymath" id="a0000000163">
+  \[  \| \hat h-Q\| _{L_\infty (\mathcal C)}\le \varepsilon _{\mathrm{app}}+(L_H+L_Q)\eta +2\alpha +\xi .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000162">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0: fix \(z\in \mathcal C\) and a sample point \(Z_{i_0}\) with \(d(z,Z_{i_0}){\lt}\eta \) (so the sample is nonempty and \(\eta {\gt}0\)). All suprema below are over bounded families: the functions take values in \([0,1]\) on \(\mathcal C\), and the sample is finite. </p>
+<p>Step 1: it suffices to prove the bound with an extra \(\xi '{\gt}0\). Choose \(h'\in \mathcal H\) with \(\| h'-Q\| _{L_\infty (\mathcal C)}{\lt}\varepsilon _{\mathrm{app}}+\xi '\). </p>
+<p>Step 2: on the sample, \(|h'(Z_i)-\bar Y_i|\le |h'(Z_i)-Q(Z_i)|+|Q(Z_i)-\bar Y_i|\le \varepsilon _{\mathrm{app}}+\xi '+\alpha \), so the empirical minimax loss of \(h'\) is at most \(\varepsilon _{\mathrm{app}}+\xi '+\alpha \). </p>
+<p>Step 3: by approximate minimaxity, \(\max _i|\hat h(Z_i)-\bar Y_i|\le \varepsilon _{\mathrm{app}}+\xi '+\alpha +\xi \), hence \(|\hat h(Z_i)-Q(Z_i)|\le \varepsilon _{\mathrm{app}}+\xi '+2\alpha +\xi \) at every sample point. </p>
+<p>Step 4: transfer from the sample point \(Z_{i_0}\) to \(z\) by the Lipschitz conditions: \(|\hat h(z)-Q(z)|\le |\hat h(z)-\hat h(Z_{i_0})|+|\hat h(Z_{i_0})-Q(Z_{i_0})| +|Q(Z_{i_0})-Q(z)|\le (L_H+L_Q)\eta +\varepsilon _{\mathrm{app}}+\xi '+2\alpha +\xi \). Finally let \(\xi '\to 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:label-concentration">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">129</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:label-concentration">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000164"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:label-mean">Definition 89</a></li>
+          
+          <li><a href="sect0003.html#def:label-kernel">Definition 95</a></li>
+          
+          <li><a href="sect0004.html#lem:compprod-fst-null">Theorem 126</a></li>
+          
+          <li><a href="sect0010.html#lem:hoeffding-average">Theorem 607</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.label_concentration" class="lean_decl">LeanStatProve.label_concentration</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Concentration of the averaged rollout labels</em> (Hoeffding). Let \(K\) be a rollout-label kernel for \(Q\) on \(\mathcal C\) with \(m\) labels, let \(Q\) be Lipschitz on \(\mathcal C\) and \(q(\mathcal C^c)=0\). Then for every \(\alpha {\gt}0\), </p>
+<div class="displaymath" id="a0000000165">
+  \[  (q\otimes K)\bigl(|\bar Y-Q(Z)|{\gt}\alpha \bigr)\le 2e^{-2m\alpha ^2}.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000164">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: \(Q\) is only defined (Lipschitz) on \(\mathcal C\), which need not be measurable. Extend \(Q|_{\mathcal C}\) to a globally Lipschitz, hence measurable, function \(\tilde Q\). The event \(\{ |\bar Y-Q(Z)|{\gt}\alpha \} \) is contained in \(\{ |\bar Y-\tilde Q(Z)|{\gt}\alpha \} \cup \{ Z\notin \mathcal C\} \), the first set is measurable and the second is \((q\otimes K)\)-null. </p>
+<p>Step 2: for every \(z\in \mathcal C\), under \(K(z)\) the labels are independent, \([0,1]\)-valued with mean \(Q(z)=\tilde Q(z)\), so Hoeffding’s inequality gives \(K(z)(|\bar Y-\tilde Q(z)|{\gt}\alpha )\le 2e^{-2m\alpha ^2}\). </p>
+<p>Step 3: integrate over \(z\sim q\) (which is carried by \(\mathcal C\)): \((q\otimes K)(|\bar Y-\tilde Q(Z)|{\gt}\alpha )=\int K(z)(\cdot )\, q(dz)\le 2e^{-2m\alpha ^2}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:app-regression">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">130</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:app-regression">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000166"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:depth-model">Definition 98</a></li>
+          
+          <li><a href="sect0003.html#eq:main-eps">Definition 100</a></li>
+          
+          <li><a href="sect0003.html#def:sample">Definition 88</a></li>
+          
+          <li><a href="sect0003.html#ass:main">Definition 101</a></li>
+          
+          <li><a href="sect0003.html#def:minimax">Definition 91</a></li>
+          
+          <li><a href="sect0003.html#def:depth-law">Definition 99</a></li>
+          
+          <li><a href="sect0003.html#def:eps-app">Definition 92</a></li>
+          
+          <li><a href="sect0003.html#def:local-mass">Definition 97</a></li>
+          
+          <li><a href="sect0003.html#def:label-mean">Definition 89</a></li>
+          
+          <li><a href="sect0004.html#lem:pi-exists-mem-le">Theorem 127</a></li>
+          
+          <li><a href="sect0004.html#lem:compprod-fst-null">Theorem 126</a></li>
+          
+          <li><a href="sect0003.html#def:cov-radius">Definition 93</a></li>
+          
+          <li><a href="sect0004.html#lem:reg-det">Theorem 128</a></li>
+          
+          <li><a href="sect0003.html#def:noise-radius">Definition 94</a></li>
+          
+          <li><a href="sect0003.html#def:label-kernel">Definition 95</a></li>
+          
+          <li><a href="sect0004.html#lem:label-concentration">Theorem 129</a></li>
+          
+          <li><a href="sect0004.html#lem:app-coverage">Theorem 125</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.uniform_regression" class="lean_decl">LeanStatProve.uniform_regression</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>Uniform regression error.</em> Under the depth-wise conditions of the offline value-learning model (for a target \(Q\)), with probability at least \(1-\delta \) over the sample, every \(\xi \)-approximate minimax regression estimator \(\widehat Q\in \mathcal H\) satisfies </p>
+<div class="displaymath" id="a0000000167">
+  \[  \| \widehat Q-Q\| _{L_\infty (\mathcal C)}\le \varepsilon _{\mathrm{app}} +C_{\mathrm{cov}}(L_H+L_Q)c^{-1/d}\Bigl(\frac{\log (4N/\delta )}{N}\Bigr)^{1/d} +2\sqrt{\frac{\log (4N/\delta )}{2m}}+\xi .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000166">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (good event). Let \(\eta \) be the covering radius and \(\alpha =\sqrt{\log (4N/\delta )/(2m)}\). If all query points lie in \(\mathcal C\), they form an \(\eta \)-net of \(\mathcal C\), and \(\max _i|\bar Y_i-Q(Z_i)|\le \alpha \), then the deterministic lemma gives the claimed bound for every approximate minimax estimator. Hence the bad event is contained in the union of the three complementary events. </p>
+<p>Step 2: the event that some query point falls outside \(\mathcal C\) is null, because \(q(\mathcal C^c)=0\) and the first marginal of \(q\otimes K\) is \(q\). </p>
+<p>Step 3: the query points \((Z_i)_i\) are i.i.d. from \(q\) (the image of the sample law under the coordinatewise first projection is \(q^{\otimes N}\)), so by the coverage lemma with confidence \(\delta /2\) they fail to be an \(\eta \)-net with probability at most \(\delta /2\). </p>
+<p>Step 4: by the label concentration lemma and a union bound over the \(N\) query points, \(\max _i|\bar Y_i-Q(Z_i)|{\gt}\alpha \) has probability at most \(N\cdot 2e^{-2m\alpha ^2}=N\cdot \delta /(2N)=\delta /2\). </p>
+<p>Step 5: add the three bounds: \(0+\delta /2+\delta /2=\delta \). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0003.html" title="Offline Action-Value Learning"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Statistical Provability"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0005.html" title="Variable Number of Goals and Truncation"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

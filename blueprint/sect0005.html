@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Variable Number of Goals and Truncation</title>
+<link rel="next" href="sect0006.html" title="Beyond the paper" />
+<link rel="prev" href="sect0004.html" title="Additional Technical Details" />
+<link rel="up" href="index.html" title="Statistical Provability" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Statistical Provability</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Proof Search as a Reachability MDP</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000012"><span class="toc_ref">2.1</span> <span class="toc_entry">Verifier systems and statistical provability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.2</span> <span class="toc_entry">Bellman structure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.3</span> <span class="toc_entry">Verifier interfaces induce deterministic MDPs</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.4</span> <span class="toc_entry">Faithful abstraction preserves provability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.5</span> <span class="toc_entry">Measurability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.6</span> <span class="toc_entry">Average proof length and shortest proofs</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Offline Action-Value Learning</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000018"><span class="toc_ref">3.1</span> <span class="toc_entry">The learning model</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000019"><span class="toc_ref">3.2</span> <span class="toc_entry">Main theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Additional Technical Details</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000020"><span class="toc_ref">4.1</span> <span class="toc_entry">Well-posedness of Bellman and greedy maximizers</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000021"><span class="toc_ref">4.2</span> <span class="toc_entry">One-step greedy regret</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000022"><span class="toc_ref">4.3</span> <span class="toc_entry">Occupancy-sensitive regret</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000023"><span class="toc_ref">4.4</span> <span class="toc_entry">Fast rate under a margin condition</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000024"><span class="toc_ref">4.5</span> <span class="toc_entry">Sample coverage</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000025"><span class="toc_ref">4.6</span> <span class="toc_entry">Uniform regression error</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Variable Number of Goals and Truncation</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Beyond the paper</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000026"><span class="toc_ref">6.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000027"><span class="toc_ref">6.2</span> <span class="toc_entry">Regret analysis for a general reference value</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000028"><span class="toc_ref">6.3</span> <span class="toc_entry">The deterministic setting: exact optimality</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000029"><span class="toc_ref">6.4</span> <span class="toc_entry">Rollout labels and policy improvement</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Hierarchical Provers: Imitation Learning with Top-\(k\) Search</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000030"><span class="toc_ref">7.1</span> <span class="toc_entry">Decisions, top-\(k\) lists and imitation error</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000031"><span class="toc_ref">7.2</span> <span class="toc_entry">From imitation error to top-\(k\) omission</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000032"><span class="toc_ref">7.3</span> <span class="toc_entry">Success guarantees (Settings 1 and 2)</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">7.4</span> <span class="toc_entry">Success-conditioned teachers: the Doob transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">7.5</span> <span class="toc_entry">Sufficient trace counts (Setting 3)</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000035"><span class="toc_ref">7.6</span> <span class="toc_entry">Learning rates for finite classes</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000036"><span class="toc_ref">7.7</span> <span class="toc_entry">Learning rates from finite covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000037"><span class="toc_ref">7.8</span> <span class="toc_entry">Learning rates by chaining</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Hierarchical Provers: Proof Systems with Reuse</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000038"><span class="toc_ref">8.1</span> <span class="toc_entry">Goal systems, memoization and list search</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000039"><span class="toc_ref">8.2</span> <span class="toc_entry">Search completeness</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000040"><span class="toc_ref">8.3</span> <span class="toc_entry">Tree-like versus DAG-like proofs: a budget separation</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000041"><span class="toc_ref">8.4</span> <span class="toc_entry">High-level certificates and unfolding</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Hierarchical Provers: What Separates Flat from Hierarchical Learners</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html#a0000000042"><span class="toc_ref">9.1</span> <span class="toc_entry">Exact-match learners and the uniform model</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000043"><span class="toc_ref">9.2</span> <span class="toc_entry">The minimal model: certificates and their limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000044"><span class="toc_ref">9.3</span> <span class="toc_entry">Blocks recurring in different contexts: a sample-complexity separation</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000045"><span class="toc_ref">9.4</span> <span class="toc_entry">Equivariant flat learners</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000046"><span class="toc_ref">9.5</span> <span class="toc_entry">A hierarchy of representations: windows and sharing across positions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000047"><span class="toc_ref">9.6</span> <span class="toc_entry">The price of predicting the decomposition</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000048"><span class="toc_ref">9.7</span> <span class="toc_entry">General block distributions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000049"><span class="toc_ref">9.8</span> <span class="toc_entry">Lower-bound templates: independent gates, matching orders, simulation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0010.html#a0000000050"><span class="toc_ref">10.1</span> <span class="toc_entry">Separated sets and nets under a ball-mass lower bound</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000051"><span class="toc_ref">10.2</span> <span class="toc_entry">Covering by i.i.d. samples</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000052"><span class="toc_ref">10.3</span> <span class="toc_entry">Hoeffding’s inequality for averages</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000053"><span class="toc_ref">10.4</span> <span class="toc_entry">Pinsker’s inequality for finite distributions</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000006">5 Variable Number of Goals and Truncation</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:truncate">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">131</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#def:truncate">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.truncate" class="lean_decl">LeanStatProve.VerifierSystem.truncate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The <em>truncated system</em> for a set \(\mathsf O\subseteq \mathcal X\) of overflow states: every overflow state is made an absorbing failure state, i.e. \(F_{\le W}(x,a)=x\) for \(x\in \mathsf O\), \(F_{\le W}(x,a)=F(x,a)\) otherwise, and \(\mathsf G_{\le W}=\mathsf G\setminus \mathsf O\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:overflow">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">132</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#def:overflow">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.overflowSet" class="lean_decl">LeanStatProve.VerifierSystem.overflowSet</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The <em>overflow event</em> of a policy \(\pi \) run with budget \(B\): \(\mathsf{Overflow}:=\{ \exists s\le B:\  X_s\in \mathsf O\} \), as a set of initial states. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:overflow-pointwise">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">133</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#lem:overflow-pointwise">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000168"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0005.html#def:truncate">Definition 131</a></li>
+          
+          <li><a href="sect0005.html#def:overflow">Definition 132</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#lem:traj-succ">Theorem 20</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-eq-one-iff-exists">Theorem 53</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-nonneg">Theorem 56</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-le-one">Theorem 57</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-range">Theorem 55</a></li>
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.trunc_vpi_bounds" class="lean_decl">LeanStatProve.VerifierSystem.trunc_vpi_bounds</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For every initial state, \(V_{B,\le W}^\pi (x)\le V_B^\pi (x)\le V_{B,\le W}^\pi (x)+\mathbf1[x\in \mathsf{Overflow}]\): the truncated system only removes successful trajectories, and it removes none on the complement of the overflow event. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000168">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> If the truncated run is currently outside ‘O‘, no earlier step can have been truncated, so its trajectory agrees with the original trajectory. </p>
+<p>Conversely, as long as the original run avoids ‘O‘, the two trajectories agree. </p>
+<p>A successful truncated run is also successful in the original system. </p>
+<p>On the overflow event the indicator pays for the possible loss; away from it, every successful original run remains successful after truncation. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:overflow">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">134</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#prop:overflow">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000169"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:SP">Definition 9</a></li>
+          
+          <li><a href="sect0005.html#def:truncate">Definition 131</a></li>
+          
+          <li><a href="sect0005.html#def:overflow">Definition 132</a></li>
+          
+          <li><a href="sect0002.html#def:verifier-system">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#lem:meas-vpi">Theorem 72</a></li>
+          
+          <li><a href="sect0002.html#def:Vpi">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-nonneg">Theorem 56</a></li>
+          
+          <li><a href="sect0005.html#lem:overflow-pointwise">Theorem 133</a></li>
+          
+          <li><a href="sect0002.html#lem:meas-traj">Theorem 70</a></li>
+          
+          <li><a href="sect0002.html#lem:vpi-le-one">Theorem 57</a></li>
+          
+          <li><a href="sect0002.html#def:traj">Definition 6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.VerifierSystem.overflow_bound" class="lean_decl">LeanStatProve.VerifierSystem.overflow_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>High-probability truncation.</em> Let \(V_{B,\le W}^\pi \) denote the success probability in the truncated system that sends overflow states to an absorbing failure state. If \(\mathbb P^\pi _{q_0}(\mathsf{Overflow})\le \delta _W\), then </p>
+<div class="displaymath" id="a0000000170">
+  \[  \mathrm{SP}_{B,\le W}^\pi (q_0)\  \le \  \mathrm{SP}_B^\pi (q_0) \  \le \  \mathrm{SP}_{B,\le W}^\pi (q_0)+\delta _W .  \]
+</div>
+<p> The inequality \(V_B^\pi \ge V_{B,\le W}^\pi -\delta _W\) stated in the paper is the first one (it holds with \(\delta _W=0\)); the second one is the informative direction. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000169">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The verifier update and solved set of the truncated system are measurable. </p>
+<p>Overflow is the countable union of the measurable events that the trajectory at step \(s\le B\) lies in \(O\). </p>
+<p>Every measurable function valued in \([0,1]\) is integrable for the probability measure \(q_0\). </p>
+<p>The integral of the overflow indicator is exactly the overflow probability. </p>
+<p>Integrate the first pointwise inequality. </p>
+<p>Integrate the second pointwise inequality, split the integral of the sum, and bound the overflow contribution by \(\delta _W\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0004.html" title="Additional Technical Details"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Statistical Provability"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0006.html" title="Beyond the paper"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

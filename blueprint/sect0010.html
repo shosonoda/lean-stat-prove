@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>General-purpose lemmas</title>
+<link rel="prev" href="sect0009.html" title="Hierarchical Provers: What Separates Flat from Hierarchical Learners" />
+<link rel="up" href="index.html" title="Statistical Provability" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Statistical Provability</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Proof Search as a Reachability MDP</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000012"><span class="toc_ref">2.1</span> <span class="toc_entry">Verifier systems and statistical provability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.2</span> <span class="toc_entry">Bellman structure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.3</span> <span class="toc_entry">Verifier interfaces induce deterministic MDPs</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.4</span> <span class="toc_entry">Faithful abstraction preserves provability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.5</span> <span class="toc_entry">Measurability</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.6</span> <span class="toc_entry">Average proof length and shortest proofs</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Offline Action-Value Learning</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000018"><span class="toc_ref">3.1</span> <span class="toc_entry">The learning model</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000019"><span class="toc_ref">3.2</span> <span class="toc_entry">Main theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Additional Technical Details</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000020"><span class="toc_ref">4.1</span> <span class="toc_entry">Well-posedness of Bellman and greedy maximizers</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000021"><span class="toc_ref">4.2</span> <span class="toc_entry">One-step greedy regret</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000022"><span class="toc_ref">4.3</span> <span class="toc_entry">Occupancy-sensitive regret</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000023"><span class="toc_ref">4.4</span> <span class="toc_entry">Fast rate under a margin condition</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000024"><span class="toc_ref">4.5</span> <span class="toc_entry">Sample coverage</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000025"><span class="toc_ref">4.6</span> <span class="toc_entry">Uniform regression error</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Variable Number of Goals and Truncation</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Beyond the paper</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000026"><span class="toc_ref">6.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000027"><span class="toc_ref">6.2</span> <span class="toc_entry">Regret analysis for a general reference value</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000028"><span class="toc_ref">6.3</span> <span class="toc_entry">The deterministic setting: exact optimality</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000029"><span class="toc_ref">6.4</span> <span class="toc_entry">Rollout labels and policy improvement</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Hierarchical Provers: Imitation Learning with Top-\(k\) Search</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000030"><span class="toc_ref">7.1</span> <span class="toc_entry">Decisions, top-\(k\) lists and imitation error</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000031"><span class="toc_ref">7.2</span> <span class="toc_entry">From imitation error to top-\(k\) omission</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000032"><span class="toc_ref">7.3</span> <span class="toc_entry">Success guarantees (Settings 1 and 2)</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">7.4</span> <span class="toc_entry">Success-conditioned teachers: the Doob transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">7.5</span> <span class="toc_entry">Sufficient trace counts (Setting 3)</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000035"><span class="toc_ref">7.6</span> <span class="toc_entry">Learning rates for finite classes</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000036"><span class="toc_ref">7.7</span> <span class="toc_entry">Learning rates from finite covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000037"><span class="toc_ref">7.8</span> <span class="toc_entry">Learning rates by chaining</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Hierarchical Provers: Proof Systems with Reuse</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000038"><span class="toc_ref">8.1</span> <span class="toc_entry">Goal systems, memoization and list search</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000039"><span class="toc_ref">8.2</span> <span class="toc_entry">Search completeness</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000040"><span class="toc_ref">8.3</span> <span class="toc_entry">Tree-like versus DAG-like proofs: a budget separation</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000041"><span class="toc_ref">8.4</span> <span class="toc_entry">High-level certificates and unfolding</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Hierarchical Provers: What Separates Flat from Hierarchical Learners</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html#a0000000042"><span class="toc_ref">9.1</span> <span class="toc_entry">Exact-match learners and the uniform model</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000043"><span class="toc_ref">9.2</span> <span class="toc_entry">The minimal model: certificates and their limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000044"><span class="toc_ref">9.3</span> <span class="toc_entry">Blocks recurring in different contexts: a sample-complexity separation</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000045"><span class="toc_ref">9.4</span> <span class="toc_entry">Equivariant flat learners</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000046"><span class="toc_ref">9.5</span> <span class="toc_entry">A hierarchy of representations: windows and sharing across positions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000047"><span class="toc_ref">9.6</span> <span class="toc_entry">The price of predicting the decomposition</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000048"><span class="toc_ref">9.7</span> <span class="toc_entry">General block distributions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000049"><span class="toc_ref">9.8</span> <span class="toc_entry">Lower-bound templates: independent gates, matching orders, simulation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0010.html#a0000000050"><span class="toc_ref">10.1</span> <span class="toc_entry">Separated sets and nets under a ball-mass lower bound</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000051"><span class="toc_ref">10.2</span> <span class="toc_entry">Covering by i.i.d. samples</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000052"><span class="toc_ref">10.3</span> <span class="toc_entry">Hoeffding’s inequality for averages</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000053"><span class="toc_ref">10.4</span> <span class="toc_entry">Pinsker’s inequality for finite distributions</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000011">10 General-purpose lemmas</h1>
+<p>Lemmas that do not depend on the project and could be contributed upstream. </p>
+<h1 id="a0000000050">10.1 Separated sets and nets under a ball-mass lower bound</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:card-mul-le-one-of-separated">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">600</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:card-mul-le-one-of-separated">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000648"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.card_mul_le_one_of_separated" class="lean_decl">LeanStatProve.card_mul_le_one_of_separated</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Packing bound.</em> Let \(\mu \) be a probability measure on a pseudo-metric space, \(T\) a finite set whose distinct points are at distance at least \(2\rho \), and assume \(\mu (B(x,\rho ))\ge p\) for every \(x\in T\). Then \(|T|\, p\le 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000648">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: if \(p\le 0\) there is nothing to prove. </p>
+<p>Step 2: the balls \(B(x,\rho )\), \(x\in T\), are pairwise disjoint and measurable. </p>
+<p>Step 3: hence \(|T|\, p\le \sum _{x\in T}\mu (B(x,\rho ))=\mu (\bigcup _{x\in T}B(x,\rho )) \le 1\). </p>
+<p>Step 4: transfer the inequality from \([0,\infty ]\) to \(\mathbb R\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:exists-finset-net-of-card-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">601</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:exists-finset-net-of-card-le">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000649"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.exists_finset_net_of_card_le" class="lean_decl">LeanStatProve.exists_finset_net_of_card_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Maximal separated sets are nets.</em> Let \(\mathcal C\) be a subset of a pseudo-metric space and \(\varepsilon {\gt}0\). Assume that every finite set \(T\subseteq \mathcal C\) whose distinct points are at distance at least \(\varepsilon \) has at most \(B\) points. Then there is such a set \(T\) which is an \(\varepsilon \)-net of \(\mathcal C\): every \(z\in \mathcal C\) is at distance less than \(\varepsilon \) from a point of \(T\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000649">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: let \(n\) be the largest cardinality of an \(\varepsilon \)-separated finite subset of \(\mathcal C\) (it exists because the cardinalities are bounded by \(B\) and the empty set is separated), and let \(T\) be a separated set with \(n\) points. </p>
+<p>Step 2: if some \(z\in \mathcal C\) were at distance at least \(\varepsilon \) from every point of \(T\), then \(T\cup \{ z\} \) would be a separated set with \(n+1\) points, contradicting the maximality of \(n\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:exists-finset-net-of-measure-ball-ge">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">602</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:exists-finset-net-of-measure-ball-ge">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000650"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.exists_finset_net_of_measure_ball_ge" class="lean_decl">LeanStatProve.exists_finset_net_of_measure_ball_ge</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Nets from a mass lower bound.</em> Let \(\mu \) be a probability measure on a pseudo-metric space, \(\mathcal C\) a set, \(\rho {\gt}0\) and \(p{\gt}0\) with \(\mu (B(z,\rho ))\ge p\) for every \(z\in \mathcal C\). Then there is a finite set \(T\subseteq \mathcal C\) with \(|T|\, p\le 1\) such that every \(z\in \mathcal C\) is at distance less than \(2\rho \) from a point of \(T\). No compactness of \(\mathcal C\) is needed. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000650">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: by the packing bound, every \(2\rho \)-separated finite subset \(T\) of \(\mathcal C\) satisfies \(|T|\, p\le 1\), hence \(|T|\le \lceil 1/p\rceil \). </p>
+<p>Step 2: a maximal \(2\rho \)-separated subset is a \(2\rho \)-net, and it satisfies the packing bound. </p>
+
+  </div>
+</div>
+<h1 id="a0000000051">10.2 Covering by i.i.d. samples</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pi-forall-not-mem">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">603</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:pi-forall-not-mem">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000651"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.pi_forall_notMem" class="lean_decl">LeanStatProve.pi_forall_notMem</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For a \(\sigma \)-finite measure \(q\) and a set \(s\), the product measure \(q^{\otimes n}\) of the set of samples \((\omega _1,\dots ,\omega _n)\) none of whose points lies in \(s\) is \(q(s^c)^n\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000651">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pi-forall-not-mem-le-exp">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">604</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:pi-forall-not-mem-le-exp">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000652"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.pi_forall_notMem_le_exp" class="lean_decl">LeanStatProve.pi_forall_notMem_le_exp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Miss probability.</em> Let \(q\) be a probability measure and \(s\) a measurable set with \(q(s)\ge p\). The probability that none of \(n\) i.i.d. samples from \(q\) falls into \(s\) is at most \((1-p)^n\le e^{-np}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000652">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: \(q(s^c)=1-q(s)\le 1-p\le e^{-p}\). </p>
+<p>Step 2: by independence the miss probability is \(q(s^c)^n\le (e^{-p})^n=e^{-np}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pi-not-forall-exists-dist-lt-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">605</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:pi-not-forall-exists-dist-lt-le">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000653"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.pi_not_forall_exists_dist_lt_le" class="lean_decl">LeanStatProve.pi_not_forall_exists_dist_lt_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Hitting finitely many balls.</em> Let \(q\) be a probability measure on a pseudo-metric space, \(T\) a finite set and \(\rho ,p\) real numbers with \(q(B(x,\rho ))\ge p\) for every \(x\in T\). The probability that some ball \(B(x,\rho )\), \(x\in T\), contains none of \(n\) i.i.d. samples from \(q\) is at most \(|T|\, e^{-np}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000653">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the event is contained in the union over \(x\in T\) of the events “no sample point lies in \(B(x,\rho )\)”. </p>
+<p>Step 2: union bound, and the miss probability bound for each ball. </p>
+
+  </div>
+</div>
+<h1 id="a0000000052">10.3 Hoeffding’s inequality for averages</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:hoeffding-sum">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">606</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:hoeffding-sum">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000654"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.measureReal_sum_sub_ge_le" class="lean_decl">LeanStatProve.measureReal_sum_sub_ge_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Hoeffding’s inequality, one-sided.</em> Let \(X_1,\dots ,X_n\) be independent random variables with values in \([0,1]\) almost surely and common mean \(c\). Then for every \(\varepsilon \ge 0\), </p>
+<div class="displaymath" id="a0000000655">
+  \[  \mathbb P\Bigl(\sum _{j=1}^n (X_j-c)\ge \varepsilon \Bigr)\le e^{-2\varepsilon ^2/n}.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000654">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1 (Hoeffding’s lemma): each centered variable \(X_j-c\) is sub-Gaussian with variance proxy \(((1-0)/2)^2=1/4\). </p>
+<p>Step 2: the centered variables are independent, so their sum is sub-Gaussian with variance proxy \(n/4\), and the Chernoff bound gives \(\mathbb P(\sum _j(X_j-c)\ge \varepsilon )\le \exp (-\varepsilon ^2/(2\cdot n/4))\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:hoeffding-average">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">607</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:hoeffding-average">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000656"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.measure_abs_avg_sub_gt_le" class="lean_decl">LeanStatProve.measure_abs_avg_sub_gt_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Hoeffding’s inequality for an average.</em> Let \(X_1,\dots ,X_n\) be independent random variables with values in \([0,1]\) almost surely and common mean \(c\). Then for every \(\alpha {\gt}0\), </p>
+<div class="displaymath" id="a0000000657">
+  \[  \mathbb P\Bigl(\Bigl|\frac1n\sum _{j=1}^n X_j-c\Bigr|{\gt}\alpha \Bigr)\le 2e^{-2n\alpha ^2}.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000656">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0: if \(n=0\) the right-hand side is \(2\ge 1\). </p>
+<p>Step 1 (upper tail): the one-sided inequality with \(\varepsilon =n\alpha \) gives \(\mathbb P(\sum _j(X_j-c)\ge n\alpha )\le e^{-2n\alpha ^2}\). </p>
+<p>Step 2 (lower tail): the same inequality for the variables \(1-X_j\), which are independent, \([0,1]\)-valued, with mean \(1-c\). </p>
+<p>Step 3: the event \(|\frac1n\sum _jX_j-c|{\gt}\alpha \) is contained in the union of the two tail events; add the two bounds. </p>
+
+  </div>
+</div>
+<h1 id="a0000000053">10.4 Pinsker’s inequality for finite distributions</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:log-ge-pade">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">608</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:log-ge-pade">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000658"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.two_mul_sub_one_le_add_one_mul_log" class="lean_decl">LeanStatProve.two_mul_sub_one_le_add_one_mul_log</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For every real \(y\ge 1\), </p>
+<div class="displaymath" id="a0000000659">
+  \[  2(y-1)\le (y+1)\log y,  \]
+</div>
+<p> i.e. \(\log y\ge 2(y-1)/(y+1)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000658">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>This is the bound \(2t/(t+2)\le \log (1+t)\) for \(t\ge 0\) (in Mathlib) at \(t=y-1\), multiplied by \(y+1{\gt}0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:log-le-pade">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">609</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:log-le-pade">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000660"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.add_one_mul_log_le_two_mul_sub_one" class="lean_decl">LeanStatProve.add_one_mul_log_le_two_mul_sub_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For every real \(0{\lt}y\le 1\), </p>
+<div class="displaymath" id="a0000000661">
+  \[  (y+1)\log y\le 2(y-1),  \]
+</div>
+<p> i.e. \(\log y\le 2(y-1)/(y+1)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000660">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply the bound for arguments at least \(1\) to \(1/y\ge 1\): \(2(1/y-1)\le -(1/y+1)\log y\). </p>
+<p>Multiply by \(y{\gt}0\): \(2(1-y)\le -(1+y)\log y\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pinsker-scalar">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">610</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:pinsker-scalar">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000662"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.three_mul_sub_one_sq_le_klFun" class="lean_decl">LeanStatProve.three_mul_sub_one_sq_le_klFun</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Scalar inequality behind Pinsker’s inequality.</em> Let \(\varphi (x)=x\log x+1-x\) (with \(\varphi (0)=1\)). For every real \(x\ge 0\), </p>
+<div class="displaymath" id="a0000000663">
+  \[  3(x-1)^2\le (4+2x)\, \varphi (x).  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000662">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(g(y)=(4+2y)\varphi (y)-3(y-1)^2\). It is continuous on \(\mathbb R\), \(g(1)=0\), and for \(y\ne 0\) it is differentiable with \(g'(y)=2\varphi (y)+(4+2y)\log y-6(y-1)=4\bigl((y+1)\log y-2(y-1)\bigr)\). </p>
+<p>For \(y{\gt}1\), \(g'(y)\ge 0\) since \(2(y-1)\le (y+1)\log y\); hence \(g\) is nondecreasing on \([1,\infty )\). </p>
+<p>For \(0{\lt}y{\lt}1\), \(g'(y)\le 0\) since \((y+1)\log y\le 2(y-1)\); hence \(g\) is nonincreasing on \([0,1]\) (it is continuous at \(0\)). </p>
+<p>Therefore \(g(x)\ge g(1)=0\) for every \(x\ge 0\), which is the claim. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pinsker-fin">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">611</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0010.html#lem:pinsker-fin">#</a>
+    
+    <a class="icon proof" href="sect0010.html#a0000000664"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-stat-prove/docs/find/#doc/LeanStatProve.pinsker_fin" class="lean_decl">LeanStatProve.pinsker_fin</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  <em>Pinsker’s inequality.</em> Let \(Q,P\) be probability vectors on a finite set such that \(P(a)=0\) implies \(Q(a)=0\). Then </p>
+<div class="displaymath" id="a0000000665">
+  \[  \Bigl(\sum _a|Q(a)-P(a)|\Bigr)^2\le 2\sum _a Q(a)\log \frac{Q(a)}{P(a)},  \]
+</div>
+<p> i.e. \(\| Q-P\| _1^2\le 2\, \mathrm{KL}(Q\| P)\), equivalently \(\mathrm{TV}(Q,P)^2\le \mathrm{KL}(Q\| P)/2\) for \(\mathrm{TV}=\tfrac 12\| \cdot \| _1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000664">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (density ratio). Let \(r(a)=Q(a)/P(a)\ge 0\), with \(r(a)=0\) when \(P(a)=0\). By absolute continuity, \(Q(a)=P(a)r(a)\) for every \(a\). Hence \(|Q(a)-P(a)|=P(a)|r(a)-1|\) and, with \(\varphi (x)=x\log x+1-x\), \(P(a)\varphi (r(a))=Q(a)\log \frac{Q(a)}{P(a)}+P(a)-Q(a)\). </p>
+<p>Step 2 (Cauchy–Schwarz). By the scalar inequality \(3(x-1)^2\le (4+2x)\varphi (x)\) at \(x=r(a)\), \(\bigl(P(a)|r(a)-1|\bigr)^2\le P(a)\frac{4+2r(a)}{3}\cdot P(a)\varphi (r(a))\), so the Cauchy–Schwarz inequality gives </p>
+<div class="displaymath" id="a0000000666">
+  \[  \Bigl(\sum _a P(a)|r(a)-1|\Bigr)^2 \le \Bigl(\sum _a P(a)\frac{4+2r(a)}{3}\Bigr)\Bigl(\sum _a P(a)\varphi (r(a))\Bigr).  \]
+</div>
+<p>Step 3 (the two sums). Since \(\sum _a P(a)=\sum _a Q(a)=1\) and \(P(a)r(a)=Q(a)\), \(\sum _a P(a)\frac{4+2r(a)}{3}=\frac{4+2}{3}=2\) and \(\sum _a P(a)\varphi (r(a))=\sum _a Q(a)\log \frac{Q(a)}{P(a)}+1-1\). </p>
+<p>Step 4 (conclusion). Combining the three steps, \(\bigl(\sum _a|Q(a)-P(a)|\bigr)^2\le 2\sum _a Q(a)\log \frac{Q(a)}{P(a)}\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0009.html" title="Hierarchical Provers: What Separates Flat from Hierarchical Learners"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Statistical Provability"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
