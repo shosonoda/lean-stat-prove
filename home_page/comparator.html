@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparator certificate</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1a1a1a; --bg: #ffffff; --muted: #666; --card: #f5f5f7; --accent: #2a6fdb; --ok: #1a7f37; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #121212; --muted: #aaa; --card: #1e1e22; --accent: #7fb0ff; --ok: #57c76f; } }
+    body { margin: 0; padding: 0 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); line-height: 1.5; }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 0 64px; }
+    h1 { margin: 0 0 4px; font-size: 2rem; }
+    h2 { margin: 36px 0 12px; font-size: 1.3rem; }
+    #subtitle { margin: 0 0 32px; color: var(--muted); }
+    a { color: var(--accent); }
+    p.nav a { font-weight: 600; text-decoration: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    pre { padding: 14px 18px; border-radius: 10px; background: var(--card); overflow-x: auto; font-size: 0.9rem; line-height: 1.45; }
+    .result { padding: 16px 20px; border-radius: 10px; background: var(--card); }
+    .result .ok { color: var(--ok); font-weight: 700; }
+    .result dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0 0; }
+    .result dt { color: var(--muted); }
+    .result dd { margin: 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--card); vertical-align: top; }
+    th { background: var(--card); }
+    .scroll { overflow-x: auto; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Comparator certificate</h1>
+    <p id="subtitle"><span id="title">Statistical Provability</span> &middot; <span id="author">Sho Sonoda</span></p>
+    <p class="nav"><a href="./">&larr; Project page</a> &middot; <a href="blueprint/">Blueprint</a> &middot; <a href="https://github.com/shosonoda/lean-stat-prove/tree/main/comparator">comparator/ on GitHub</a></p>
+
+    <!-- Update this block after each run of ./script/comparator.sh: date, commit,
+         number of theorems, toolchain, and the last lines of the output. -->
+    <h2>Latest verification result</h2>
+    <div class="result">
+      <p class="ok">Lean default kernel accepts the solution / Your solution is okay!</p>
+      <dl>
+        <dt>Date</dt><dd>2026-11-19</dd>
+        <dt>Commit</dt><dd><code>5072ae6</code> (branch <code>main</code>)</dd>
+        <dt>Theorems checked</dt><dd>28 (all of <code>comparator/config.json</code>: 18 results of the paper and 10 extensions beyond it)</dd>
+        <dt>Permitted axioms</dt><dd><code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code></dd>
+        <dt>Toolchain</dt><dd>Lean <code>v4.35.0</code>, Mathlib <code>v4.35.0</code>, lean4export <code>v4.35.0</code>, comparator <code>865edc1</code>, Linux aarch64, fake-landrun (no sandbox)</dd>
+      </dl>
+    </div>
+    <p>Last three lines of the output of <code>./script/comparator.sh</code>:</p>
+<pre>Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!</pre>
+
+    <h2>What Comparator certifies</h2>
+    <p><a href="https://github.com/leanprover/comparator">Comparator</a> takes a <em>challenge</em>
+    (theorem statements with the proofs replaced by <code>sorry</code>) and a <em>solution</em>
+    (the same statements with proofs), exports both environments with
+    <a href="https://github.com/leanprover/lean4export">lean4export</a> and checks, for every theorem
+    listed in the configuration, that:</p>
+    <ul>
+      <li><strong>Statement equality.</strong> The theorem's type in the solution is identical to its type in
+        the challenge, and every constant occurring in the statement is identical in both environments
+        (definitions cannot be silently changed to make the theorem easier).</li>
+      <li><strong>Permitted axioms.</strong> The proof depends on no axiom outside the permitted list
+        (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>); in particular
+        no <code>sorryAx</code> and no project-specific axiom.</li>
+      <li><strong>Kernel replay.</strong> Lean's default kernel re-checks the exported solution independently
+        of the elaborator, so the certificate does not rely on tactics or on <code>lake build</code> alone.</li>
+    </ul>
+    <p>Everything in the import closure of the challenge is the trusted vocabulary of the certificate.
+    <code>comparator/Challenge.lean</code> imports only the definition modules of the library
+    (<code>LeanStatProve.Setting.VerifierSystem</code>, <code>LeanStatProve.Setting.Learning</code>, <code>LeanStatProve.Setting.Truncation</code>, <code>LeanStatProve.Setting.Extensions</code>). The statements are the paper's theorems in their Lean form,
+    that is, with the corrections and generalizations described in the
+    <a href="https://github.com/shosonoda/lean-stat-prove#deviations-from-the-printed-manuscript">README</a>.</p>
+
+    <h2>Configuration</h2>
+    <p><code>comparator/config.json</code> lists the theorems of <code>LeanStatProve.Challenge</code>
+    (challenge module <code>Challenge</code>, solution module <code>Solution</code>; both are Lake libraries
+    with <code>srcDir = "comparator"</code>) and the three permitted axioms. Each challenge statement is copied
+    verbatim (binders, implicitness, hypothesis order, universe levels) from the library theorem; the
+    <code>open</code> lines of each section reproduce the context of the source module so that both files
+    elaborate to identical kernel terms.</p>
+    <p>The challenge and the solution are generated from the library by <code>script/gen_comparator.py</code>. Not included: the informal remarks of the paper (budget allocation, scaling-law heuristics, the representation-learning objective), which are not theorems.</p>
+
+    <!-- One row per theorem of comparator/config.json (same table as comparator/README.md). -->
+    <h2>Mapping: paper label &rarr; challenge theorem &rarr; library declaration</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Paper label</th><th><code>LeanStatProve.Challenge.</code></th><th>Library theorem (<code>LeanStatProve.</code>)</th><th>Module</th></tr></thead>
+      <tbody>
+      <tr><td>prop:det-mdp</td><td><code>prop_det_mdp</code></td><td><code>VerifierSystem.det_mdp</code></td><td><code>MDP/DetMDP</code></td></tr>
+      <tr><td>prop:faithful</td><td><code>prop_faithful</code></td><td><code>FaithfulEncoding.vstar_eq</code></td><td><code>MDP/Faithful</code></td></tr>
+      <tr><td>prop:faithful (consequence)</td><td><code>prop_faithful_sp</code></td><td><code>FaithfulEncoding.spstar_map</code></td><td><code>MDP/Faithful</code></td></tr>
+      <tr><td>eq:avg-proof-length</td><td><code>eq_avg_proof_length</code></td><td><code>VerifierSystem.len_eq_sum</code></td><td><code>MDP/Length</code></td></tr>
+      <tr><td>shortest-proof interpretation</td><td><code>prop_shortest_proof</code></td><td><code>VerifierSystem.spstar_eq_measure_lstar</code></td><td><code>MDP/Length</code></td></tr>
+      <tr><td>thm:main</td><td><code>thm_main</code></td><td><code>VerifierSystem.main_theorem</code></td><td><code>Main</code></td></tr>
+      <tr><td>cor:conditional</td><td><code>cor_conditional</code></td><td><code>VerifierSystem.conditional_bound</code></td><td><code>Main</code></td></tr>
+      <tr><td>prop:app-wellposed</td><td><code>prop_app_wellposed</code></td><td><code>VerifierSystem.wellposed</code></td><td><code>MDP/WellPosed</code></td></tr>
+      <tr><td>prop:app-wellposed (greedy)</td><td><code>prop_app_wellposed_greedy</code></td><td><code>exists_greedy</code></td><td><code>MDP/WellPosed</code></td></tr>
+      <tr><td>prop:app-bellman</td><td><code>prop_app_bellman</code></td><td><code>VerifierSystem.bellman</code></td><td><code>MDP/Bellman</code></td></tr>
+      <tr><td>V* = sup over policies</td><td><code>thm_vstar_sup</code></td><td><code>VerifierSystem.vstar_eq_iSup_vpi</code></td><td><code>MDP/Bellman</code></td></tr>
+      <tr><td>lem:app-onestep</td><td><code>lem_app_onestep</code></td><td><code>IsGreedyAt.regret_le</code></td><td><code>Regret/OneStep</code></td></tr>
+      <tr><td>thm:app-occupancy</td><td><code>thm_app_occupancy</code></td><td><code>VerifierSystem.occupancy_bound</code></td><td><code>Regret/Occupancy</code></td></tr>
+      <tr><td>exact recovery (not in the paper)</td><td><code>thm_exact</code></td><td><code>VerifierSystem.exact_recovery</code></td><td><code>Regret/Occupancy</code></td></tr>
+      <tr><td>lem:app-coverage</td><td><code>lem_app_coverage</code></td><td><code>coverage</code></td><td><code>Regression/Coverage</code></td></tr>
+      <tr><td>thm:app-regression</td><td><code>thm_app_regression</code></td><td><code>uniform_regression</code></td><td><code>Regression/Uniform</code></td></tr>
+      <tr><td>thm:app-margin</td><td><code>thm_app_margin</code></td><td><code>VerifierSystem.margin_bound</code></td><td><code>Regret/Margin</code></td></tr>
+      <tr><td>prop:overflow</td><td><code>prop_overflow</code></td><td><code>VerifierSystem.overflow_bound</code></td><td><code>Truncation</code></td></tr>
+      <tr><td>thm:value-bound (not in the paper)</td><td><code>thm_value_bound</code></td><td><code>VerifierSystem.value_bound</code></td><td><code>Regret/General</code></td></tr>
+      <tr><td>thm:value-bound-margin (not in the paper)</td><td><code>thm_value_bound_margin</code></td><td><code>VerifierSystem.value_bound_margin</code></td><td><code>Regret/General</code></td></tr>
+      <tr><td>thm:occupancy-eta (not in the paper)</td><td><code>thm_occupancy_eta</code></td><td><code>VerifierSystem.occupancy_bound_approx_retention</code></td><td><code>Regret/General</code></td></tr>
+      <tr><td>prop:lipschitz-binary (not in the paper)</td><td><code>prop_lipschitz_binary</code></td><td><code>lipschitzOnWith_binary_iff</code></td><td><code>Deterministic</code></td></tr>
+      <tr><td>lem:label-binary (not in the paper)</td><td><code>lem_label_binary</code></td><td><code>IsLabelKernel.ae_eq_of_binary</code></td><td><code>Deterministic</code></td></tr>
+      <tr><td>thm:regression-noiseless (not in the paper)</td><td><code>thm_regression_noiseless</code></td><td><code>uniform_regression_noiseless</code></td><td><code>Deterministic</code></td></tr>
+      <tr><td>prop:margin-automatic (not in the paper)</td><td><code>prop_margin_automatic</code></td><td><code>VerifierSystem.marginCondition_qstar</code></td><td><code>Deterministic</code></td></tr>
+      <tr><td>thm:main-exact (not in the paper)</td><td><code>thm_main_exact</code></td><td><code>VerifierSystem.main_theorem_exact</code></td><td><code>Deterministic</code></td></tr>
+      <tr><td>thm:rollout-occupancy (not in the paper)</td><td><code>thm_rollout_occupancy</code></td><td><code>VerifierSystem.policy_improvement_bound</code></td><td><code>Rollout</code></td></tr>
+      <tr><td>thm:main-rollout (not in the paper)</td><td><code>thm_main_rollout</code></td><td><code>VerifierSystem.main_theorem_rollout</code></td><td><code>Rollout</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>How to reproduce</h2>
+<pre>git clone https://github.com/shosonoda/lean-stat-prove.git
+cd lean-stat-prove
+lake exe cache get &amp;&amp; lake build
+
+# once: Comparator and lean4export (for this project's Lean version) in ../comparator-tools/
+mkdir -p ../comparator-tools &amp;&amp; cd ../comparator-tools
+git clone https://github.com/leanprover/comparator.git &amp;&amp; (cd comparator &amp;&amp; lake build comparator)
+git clone --branch v4.35.0 https://github.com/leanprover/lean4export.git lean4export-v4.35.0 &amp;&amp; (cd lean4export-v4.35.0 &amp;&amp; lake build)
+cd -
+
+./script/comparator.sh   # about a minute; ends with "Your solution is okay!"</pre>
+    <p>The script builds <code>Challenge</code> and <code>Solution</code>, exports them and runs the checker on
+    <code>comparator/config.json</code>. On Linux it uses <code>landrun</code> for sandboxing when available and
+    Comparator's <code>fake-landrun</code> shim otherwise (always on macOS). The tool locations can be overridden
+    with <code>COMPARATOR_TOOLS</code>, <code>COMPARATOR_BIN</code>, <code>COMPARATOR_LEAN4EXPORT</code> and
+    <code>COMPARATOR_LANDRUN</code>.</p>
+
+    <footer>Certificate produced with <a href="https://github.com/leanprover/comparator">Comparator</a>; see
+    <code>comparator/README.md</code> in the repository for maintenance notes.</footer>
+  </main>
+</body>
+</html>

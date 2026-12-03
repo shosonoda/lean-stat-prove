@@ -1,0 +1,41 @@
+## Lake
+/.lake
+/.cache
+
+## Generated blueprint / site
+/site
+/blueprint/web
+/blueprint/print
+/blueprint/lean_decls
+/blueprint/src/web.paux
+/blueprint/src/web.bbl
+
+## TeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+## OS / editors
+.DS_Store
+
+## Reference texts (papers, notes; not distributed)
+/00data
+/localdata
+
+## Python
+__pycache__/
+
+## Results fetched from RIKYU
+/.rikyu
+
+# slide deck PDF export (regenerate with slide/export-pdf.sh)
+/slide/*.pdf
+
+# Local worktrees of path dependencies under development (see lakefile.toml)
+/deps

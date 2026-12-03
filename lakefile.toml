@@ -1,0 +1,48 @@
+name = "lean-stat-prove"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LeanStatProve"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+weak.linter.style.header = false # no copyright header required
+
+[[require]]
+name = "LeanArchitect"
+git = "https://github.com/hanwenzhu/LeanArchitect.git"
+rev = "v4.35.0"
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+rev = "master"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+# FoML (https://github.com/auto-res/lean-rademacher): Rademacher complexity, symmetrization,
+# Dudley's entropy integral; used by LeanStatProve/Hier/LearningChaining.lean.
+# `v4.35.0` is the branch of FoML ported to Lean/Mathlib v4.35.0 (its `main` is on v4.32.0).
+[[require]]
+name = "FoML"
+git = "https://github.com/auto-res/lean-rademacher.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "LeanStatProve"
+
+# Comparator (https://github.com/leanprover/comparator): the challenge states the
+# paper's theorems with `sorry`, the solution proves them from the library.
+# Build with `lake build Challenge Solution`; run with ./script/comparator.sh.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "comparator"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "comparator"

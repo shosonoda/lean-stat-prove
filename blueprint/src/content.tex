@@ -1,0 +1,182 @@
+% Blueprint content, used both by the web and the print version.
+% The nodes are extracted by LeanArchitect (`lake build :blueprint`) from the
+% `@[blueprint]` annotations in the Lean sources; edit the Lean files, then run
+% ./script/generate.sh. The chapter structure follows the paper.
+
+\input{../../.lake/build/blueprint/library/LeanStatProve}
+
+\chapter{Introduction}
+
+This blueprint accompanies the Lean~4 formalization of the paper
+\emph{Why Agentic Theorem Prover Works: A Statistical Provability Theory of Mathematical
+Reasoning Models}. Agentic theorem proving is modelled as a finite-horizon reachability MDP
+defined by the verifier, \emph{statistical provability} is the finite-budget probability
+that a prover reaches a verified proof on problems drawn from $q_0$, and the main theorem
+bounds the statistical provability of the greedy prover obtained from offline action-value
+regression. Labels are those of the paper.
+
+\chapter{Proof Search as a Reachability MDP}
+
+\section{Verifier systems and statistical provability}
+\inputleanmodule{LeanStatProve.Setting.VerifierSystem}
+
+\section{Bellman structure}
+\inputleanmodule{LeanStatProve.MDP.Bellman}
+
+\section{Verifier interfaces induce deterministic MDPs}
+\inputleanmodule{LeanStatProve.MDP.DetMDP}
+
+\section{Faithful abstraction preserves provability}
+\inputleanmodule{LeanStatProve.MDP.Faithful}
+
+\section{Measurability}
+\inputleanmodule{LeanStatProve.MDP.Measurability}
+
+\section{Average proof length and shortest proofs}
+\inputleanmodule{LeanStatProve.MDP.Length}
+
+\chapter{Offline Action-Value Learning}
+
+\section{The learning model}
+\inputleanmodule{LeanStatProve.Setting.Learning}
+
+\section{Main theorem}
+\inputleanmodule{LeanStatProve.Main}
+
+\chapter{Additional Technical Details}
+
+\section{Well-posedness of Bellman and greedy maximizers}
+\inputleanmodule{LeanStatProve.MDP.WellPosed}
+
+\section{One-step greedy regret}
+\inputleanmodule{LeanStatProve.Regret.OneStep}
+
+\section{Occupancy-sensitive regret}
+\inputleanmodule{LeanStatProve.Regret.Basic}
+\inputleanmodule{LeanStatProve.Regret.Occupancy}
+
+\section{Fast rate under a margin condition}
+\inputleanmodule{LeanStatProve.Regret.Margin}
+
+\section{Sample coverage}
+\inputleanmodule{LeanStatProve.Regression.Coverage}
+
+\section{Uniform regression error}
+\inputleanmodule{LeanStatProve.Regression.Uniform}
+
+\chapter{Variable Number of Goals and Truncation}
+
+\inputleanmodule{LeanStatProve.Setting.Truncation}
+\inputleanmodule{LeanStatProve.Truncation}
+
+\chapter{Beyond the paper}
+
+Results that are not in the paper: the regret analysis for a general reference value, the
+strengthenings specific to the deterministic setting, and learning from rollouts of an
+arbitrary behaviour policy.
+
+\section{Definitions}
+\inputleanmodule{LeanStatProve.Setting.Extensions}
+
+\section{Regret analysis for a general reference value}
+\inputleanmodule{LeanStatProve.Regret.General}
+
+\section{The deterministic setting: exact optimality}
+\inputleanmodule{LeanStatProve.Deterministic}
+
+\section{Rollout labels and policy improvement}
+\inputleanmodule{LeanStatProve.Rollout}
+
+\chapter{Hierarchical Provers: Imitation Learning with Top-$k$ Search}
+
+This chapter and the next two formalize a second paper, on flat and hierarchical provers
+trained by imitation of successful teacher proofs (\emph{Exponential Sample Complexity
+Separation between Flat and Hierarchical Agentic Theorem Provers}), together with corrections
+and strengthenings found during the formalization. Labels of the form \texttt{thm:*-neurips},
+\texttt{lem:kl-topk} are those of that paper.
+
+\section{Decisions, top-$k$ lists and imitation error}
+\inputleanmodule{LeanStatProve.Hier.Setting.Decision}
+
+\section{From imitation error to top-$k$ omission}
+\inputleanmodule{LeanStatProve.Hier.TopK}
+
+\section{Success guarantees (Settings 1 and 2)}
+\inputleanmodule{LeanStatProve.Hier.Success}
+
+\section{Success-conditioned teachers: the Doob transform}
+\inputleanmodule{LeanStatProve.Hier.Setting.Doob}
+\inputleanmodule{LeanStatProve.Hier.Doob}
+
+\section{Sufficient trace counts (Setting 3)}
+\inputleanmodule{LeanStatProve.Hier.SampleCount}
+
+\section{Learning rates for finite classes}
+\inputleanmodule{LeanStatProve.Hier.Learning}
+
+\section{Learning rates from finite covers}
+\inputleanmodule{LeanStatProve.Hier.LearningCover}
+
+\section{Learning rates by chaining}
+\inputleanmodule{LeanStatProve.Hier.LearningChaining}
+
+\chapter{Hierarchical Provers: Proof Systems with Reuse}
+
+\section{Goal systems, memoization and list search}
+\inputleanmodule{LeanStatProve.Hier.Setting.GoalSystem}
+
+\section{Search completeness}
+\inputleanmodule{LeanStatProve.Hier.SearchComplete}
+
+\section{Tree-like versus DAG-like proofs: a budget separation}
+\inputleanmodule{LeanStatProve.Hier.BudgetSeparation}
+
+\section{High-level certificates and unfolding}
+\inputleanmodule{LeanStatProve.Hier.Setting.Certificate}
+\inputleanmodule{LeanStatProve.Hier.Unfold}
+
+\chapter{Hierarchical Provers: What Separates Flat from Hierarchical Learners}
+
+\section{Exact-match learners and the uniform model}
+\inputleanmodule{LeanStatProve.Hier.Setting.Context}
+
+\section{The minimal model: certificates and their limits}
+\inputleanmodule{LeanStatProve.Hier.MinimalModel}
+
+\section{Blocks recurring in different contexts: a sample-complexity separation}
+\inputleanmodule{LeanStatProve.Hier.ContextSeparation}
+
+\section{Equivariant flat learners}
+\inputleanmodule{LeanStatProve.Hier.Setting.Equivariant}
+\inputleanmodule{LeanStatProve.Hier.EquivariantLowerBound}
+
+\section{A hierarchy of representations: windows and sharing across positions}
+\inputleanmodule{LeanStatProve.Hier.Setting.Representation}
+\inputleanmodule{LeanStatProve.Hier.RepresentationSeparation}
+
+\section{The price of predicting the decomposition}
+\inputleanmodule{LeanStatProve.Hier.Setting.GraphPrice}
+\inputleanmodule{LeanStatProve.Hier.GraphPrice}
+
+\section{General block distributions}
+\inputleanmodule{LeanStatProve.Hier.Setting.ContextGeneral}
+\inputleanmodule{LeanStatProve.Hier.ContextGeneral}
+
+\section{Lower-bound templates: independent gates, matching orders, simulation}
+\inputleanmodule{LeanStatProve.Hier.LowerBound}
+
+\chapter{General-purpose lemmas}
+
+Lemmas that do not depend on the project and could be contributed upstream.
+
+\section{Separated sets and nets under a ball-mass lower bound}
+\inputleanmodule{LeanStatProve.ToMathlib.Separated}
+
+\section{Covering by i.i.d.\ samples}
+\inputleanmodule{LeanStatProve.ToMathlib.IIDCover}
+
+\section{Hoeffding's inequality for averages}
+\inputleanmodule{LeanStatProve.ToMathlib.HoeffdingAverage}
+
+\section{Pinsker's inequality for finite distributions}
+\inputleanmodule{LeanStatProve.ToMathlib.Pinsker}
