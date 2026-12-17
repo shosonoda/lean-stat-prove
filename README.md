@@ -34,6 +34,26 @@ and the main theorems depend only on the standard axioms `propext`, `Classical.c
 | Sec. 1 | Setting: definitions and basic lemmas | `Defs` | definitions |
 | Sec. 2, Theorem 1 (`thm:double-even`) | The double of a natural number is even | `Basic` | proved |
 
+### Learning from proofs with reuse: copies are free, context is not
+
+How many training theorems does a learner need to prove a theorem of depth `d` whose subgoals are
+reused? On an explicit family of theorems, with `n` possible components, the modules below prove
+matching lower and upper bounds. The number of copies of a subgoal in the inlined proof does not
+change the number of training theorems. What matters is the context that the learner sees together
+with the active subgoal: about `n ^ d` theorems are necessary and sufficient if it sees the whole
+goal as an opaque token, and about `(n / d) log d` are sufficient if it sees the active subgoal alone.
+
+| Content | Main theorems | Lean module (`LeanStatProve/Hier/`) |
+| --- | --- | --- |
+| The family, inlined proofs, randomized equivariant learners (definitions) | | `Setting/Inlined` |
+| Copies do not change the number of theorems; lower bounds for learners that see whole goals or windows of the context | `copies_threshold`, `recurrence_bound`, `opaque_threshold`, `opaque_general`, `window_success_le` | `InlinedSeparation` |
+| Sufficient numbers of theorems and the exponential ratio | `goal_threshold`, `local_threshold`, `separation_ratio`, `window_threshold` | `InlinedUpper` |
+| One success guarantee for flat and hierarchical provers, and the ratio of the certified numbers of proofs | `guarantee_kinds`, `certified_number`, `certified_ratio` | `Guarantee` |
+| Lower bound on the log-loss at goals that do not occur in the training data | `logloss_ge`, `logloss_no_recurrence_ge` | `LogLoss` |
+| Every learner is permutation-equivariant if the goals are shown through a random code | `isRandomEquivariant_coded`, `coded_opaque_threshold` | `RandomCode` |
+
+These modules are not yet part of the blueprint and of the Comparator certificate.
+
 ### Deviations from the printed manuscript
 
 List here the differences between the Lean statements and the paper (added hypotheses,

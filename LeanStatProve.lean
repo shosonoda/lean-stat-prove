@@ -51,3 +51,9 @@ import LeanStatProve.Hier.LearningCover
 import LeanStatProve.Hier.LearningChaining
 import LeanStatProve.Hier.Setting.Doob
 import LeanStatProve.Hier.Doob
+import LeanStatProve.Hier.Setting.Inlined
+import LeanStatProve.Hier.Guarantee
+import LeanStatProve.Hier.LogLoss
+import LeanStatProve.Hier.InlinedSeparation
+import LeanStatProve.Hier.RandomCode
+import LeanStatProve.Hier.InlinedUpper
